@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.07607](https://hexagonmath.org/2612.07607).
 
 Add n independent random errors X_1, ..., X_n. Each of them is zero on average, but they can have different distributions, and
 these can be lopsided. How large can the sum S be?
