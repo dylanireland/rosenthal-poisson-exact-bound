@@ -1,0 +1,475 @@
+% The exact Rosenthal-type bound for mean-zero random variables and p > 4. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The exact Rosenthal-type bound for mean-zero random variables and p > 4}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.5in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\E}{\mathsf E}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\pw}[1]{^{\langle #1\rangle}}
+
+\title[The exact Rosenthal-type bound for $p>4$]{The exact Rosenthal-type bound for mean-zero random variables and $p>4$}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{60E15, 60E07, 60E10}
+\keywords{Rosenthal inequality, best constant, sums of independent random variables, moments, Poisson distribution, computer-assisted proof}
+
+\begin{document}
+
+\begin{abstract}
+Let $S$ be a sum of independent random variables $X_1,\dots,X_n$ with mean zero, and let $A=\sum E|X_i|^p$ and $B=\sum E X_i^2$. We show that for $p\ge4$ the supremum of
+$E|S|^p$ for given $A$ and $B$ is $c^pE|\Pi-\lambda|^p$, where $\Pi$ is a Poisson variable with mean $\lambda$, $c^p\lambda=A$ and $c^2\lambda=B$. So the best constant in Rosenthal's
+inequality $E|S|^p\le C\max(A,B^{p/2})$ is $e^{-1}\sum_k|k-1|^p/k!$, as Ibragimov and Sharakhmetov conjectured in 2001. Together with a companion paper for $p\le4$ this settles
+the question for all $p>2$. New is the range $4<p<5$, which Pinelis left open in 2015. For $p\ge5$ Pinelis stated the formula in a more general form, with an additional independent
+summand. We show by an example that the general form is not true, and that one step of its proof fails. The formula without the additional summand is true, and we give a new short proof
+for $p\ge5$. The proof for $4<p<5$ is computer-assisted: it reduces the claim to two inequalities for explicit integrals with two parameters, and these are verified by two
+programs without common code, one of them with interval arithmetic and outward rounding.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Add $n$ independent random errors $X_1,\dots,X_n$ with mean zero. How large can the sum $S=X_1+\dots+X_n$ be? The mean of $S^2$ is exactly the sum of the numbers $\E X_i^2$. For the
+moments $\E|S|^p$ with $p>2$, which give more weight to rare large values, there is no such formula. But Rosenthal \cite{Rosenthal} proved in 1970 that two simple numbers control them:
+\begin{equation}\label{eq:rosenthal}
+  \E|S|^p\le C_p\max\bigl(A,B^{p/2}\bigr),\qquad A=\sum_{i=1}^n\E|X_i|^p,\qquad B=\sum_{i=1}^n\E X_i^2 ,
+\end{equation}
+where $C_p$ depends on $p$ only, and not on $n$ or on the distributions. The inequality comes from the geometry of Banach spaces, and it is a standard tool in probability theory and
+statistics. The \emph{best constant} is the smallest $C_p$ for which \eqref{eq:rosenthal} is always true. The companion paper \cite{Companion} finds it for $2<p\le4$. Here we treat
+$p\ge4$, where the answer has a different form.
+
+Let $\Pi_\lambda$ be a Poisson variable with mean $\lambda$, that is, $\PP(\Pi_\lambda=k)=e^{-\lambda}\lambda^k/k!$ for $k=0,1,2,\dots$. For $A,B>0$ let $c,\lambda>0$ be the numbers with
+\begin{equation}\label{eq:cl}
+  c^p\lambda=A,\qquad c^2\lambda=B,\qquad\text{that is,}\quad c=(A/B)^{1/(p-2)},\quad\lambda=B/c^2 .
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Let $p\ge q\ge4$ and $A,B>0$. The supremum of $\E|X_1+\dots+X_n|^q$, over all $n$ and all independent real random variables $X_1,\dots,X_n$ with mean zero, $\sum\E|X_i|^p=A$ and
+$\sum\E X_i^2=B$, is
+\[
+  c^q\,\E|\Pi_\lambda-\lambda|^q=c^q\,e^{-\lambda}\sum_{k=0}^\infty\frac{|k-\lambda|^q\,\lambda^k}{k!}\,.
+\]
+\end{theorem}
+
+The main case is $q=p$. In words: in the worst case all errors are of the same kind. Each of them is equal to $c$ with a very small probability, and otherwise it has a value just below
+$0$. There are so many of them that on average $\lambda$ of them are equal to $c$. For $p<4$ the worst case is a normal error plus one error that is very rare and very large.
+Table~\ref{tab:all} shows both results.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+range & supremum of $\E|S|^p$ & best constant in \eqref{eq:rosenthal} & where\\
+\midrule
+$2<p\le4$ & $A+B^{p/2}\,\E|Z|^p$ & $1+\E|Z|^p=1+\pi^{-1/2}\,2^{p/2}\,\Gamma\bigl(\frac{p+1}2\bigr)$ & \cite{Companion}\\
+\addlinespace
+$p\ge4$ & $c^p\,\E|\Pi_\lambda-\lambda|^p$ & $\E|\Pi_1-1|^p=e^{-1}\sum_{k\ge0}|k-1|^p/k!$ & this paper\\
+\bottomrule
+\end{tabular}
+\caption{The exact bound for all $p>2$. Here $Z$ is a standard normal variable. For $p\le3$ the first line is due to Tyurin and Pinelis, see \cite{Companion}. For $p=4$ both lines give $A+3B^2$.}\label{tab:all}
+\end{table}
+
+\begin{corollary}\label{cor:constant}
+For $p\ge4$ the best constant in \eqref{eq:rosenthal} is $\E|\Pi_1-1|^p$.
+\end{corollary}
+
+For example, the best constant is $2.5958$, $3.1501$, $4$, $6.6771$, $11.7358$ and $41$ for $p=3$, $3.5$, $4$, $4.5$, $5$ and $6$ (rounded). For $p\ge4$ a coin shows that it cannot be smaller: let the coin show heads with probability $1/n$, throw it $n$ times, and let $S$ be the
+number of heads minus $1$. Then $S$ is a sum of $n$ independent errors with mean zero. If $n$ is large, then $A$ and $B$ are close to $1$, and $\E|S|^p$ is close to $\E|\Pi_1-1|^p$.
+
+\smallskip\noindent\emph{What was known.} For symmetric $X_i$, which means that $X_i$ and $-X_i$ have the same distribution, and $p>4$ the extremal variable is a difference of two Poisson
+variables (Utev \cite{Utev}). If the $X_i$ only have mean zero, then the supremum was found for $p=4,6,8,\dots$ by Bestsennaya and Utev \cite{BU}. Ibragimov and Sharakhmetov
+\cite{IS01} found the best constant for these $p$, and conjectured that it is $\E|\Pi_1-1|^p$ for all $p\ge4$ (p.~130 there; see also \cite{NO}, where these numbers are studied). Pinelis \cite[Theorem~1.3]{P15} stated the formula
+of Theorem~\ref{thm:main} for $p\ge q\ge5$, in a more general form with an additional independent summand. About the rest Pinelis wrote: \emph{The cases $p\in(3,4)$ and $p\in(4,5)$
+remain open.} The first case is settled in \cite{Companion}, the second one here. So Corollary~\ref{cor:constant} completes the proof of the conjecture.
+
+In Section~\ref{sec:extra} we show that the more general form in \cite{P15} is not true. The example is a variable with four values, for $p=5$. We also show which step of the proof in \cite{P15}
+fails. The same step is used there when there is no additional summand. In that case the formula is true, and Section~\ref{sec:five} has a new proof for all $p\ge q\ge5$. It is short, and
+it needs no computer. The basic idea of \cite{P15}, to change the jumps of an infinitely divisible variable step by step, is also the basis of our proof.
+
+\smallskip\noindent\emph{What rests on a computation.} The proof for $4<q<5$ is computer-assisted. In Section~\ref{sec:four} we reduce the claim by hand to Proposition~\ref{prop:two}. It says that
+two explicit integrals, which depend on two parameters, are never negative. Section~\ref{sec:computer} proves some cases of this proposition by hand. The other cases are verified by two programs without common code. Both compute
+lower bounds for whole boxes of parameters, and one of them uses interval arithmetic with outward rounding. Nothing else in this paper depends on a computer, in particular not the result for $q\ge5$ and not Proposition~\ref{prop:extra}.
+
+\section{An additional summand}\label{sec:extra}
+
+Let $Y$ be a further random variable that is independent of $X_1,\dots,X_n$. Theorem~1.3 in \cite{P15} says: if $p\ge q\ge5$, $\E|Y|^q<\infty$ and $\E Y=0$, then the supremum of
+$\E|Y+S|^q$ for given $A$ and $B$ is the larger one of the two numbers $\E|Y+c(\Pi_\lambda-\lambda)|^q$ and $\E|Y-c(\Pi_\lambda-\lambda)|^q$, with $\Pi_\lambda$ independent of $Y$.
+
+\begin{proposition}\label{prop:extra}
+Let $p=q=5$, and let $Y$ have the values $-10$, $1$, $70$ and $0$ with the probabilities $0.090$, $0.830$, $0.001$ and $0.079$. Let $X_1$ be independent of $Y$, with the values $16$, $-12$ and $0$ and the probabilities $3\theta$, $4\theta$ and $1-7\theta$. Then $\E Y=\E X_1=0$. If $\theta>0$ is
+small enough, then $\E|Y+X_1|^5$ is larger than both numbers $\E|Y\pm c(\Pi_\lambda-\lambda)|^5$, where $c$ and $\lambda$ belong to $A=\E|X_1|^5$ and $B=\E X_1^2$.
+\end{proposition}
+
+\begin{proof}
+For $x\ne0$ let $J(x)=x^{-2}\,\E\bigl(|Y+x|^5-|Y|^5-5x\,Y|Y|^3\bigr)$. For $10\le x\le70$ a short computation gives
+\begin{align*}
+  J(x)&=x^3+147.3x+2538.3+9000x^{-1}-18000x^{-2},\\
+  J(-x)&=0.998x^3+0.7x^2+49.3x+4321.7+8.3x^{-1}-1.66x^{-2} .
+\end{align*}
+So $J(16)=9483.28..$ and $J(-12)=6739.32..$. Since $\E X_1=0$, we have
+\[
+  \E|Y+X_1|^5-\E|Y|^5=3\theta\cdot16^2J(16)+4\theta\cdot12^2J(-12)=1344\,\theta\cdot8307.30.. .
+\]
+Now $B=1344\,\theta$ and $A=4141056\,\theta$. So $c^3=A/B=21568/7$, and $c=14.551..$ does not depend on $\theta$. The variable $\Pi_\lambda$ with the mean $\lambda=B/c^2$ is $0$ or $1$, except on an event of probability $O(\theta^2)$. Hence
+\[
+  \E|Y\pm c(\Pi_\lambda-\lambda)|^5-\E|Y|^5=\lambda c^2J(\pm c)+O(\theta^2)=1344\,\theta\,J(\pm c)+O(\theta^2),
+\]
+and $J(c)=8296.3..$, $J(-c)=8262.8..$. Both are smaller than $8307.3$.
+\end{proof}
+
+The program \file{counterexample.py} shows with exact fractions that $\theta=10^{-5}$ is small enough. There $\E|Y+X_1|^5=1689812.480..$, and both other numbers are less than $1689812.361$. All quantities depend continuously on $p$ and $q$, so the same $Y$ and $X_1$ are also an example for $p$ and $q$ a little larger than $5$. In the same way one can
+check other exponents. For $p=q=7$ let $Y=-10$, $1$, $35$, $0$ with the probabilities $0.0875$, $0.84$, $0.001$, $0.0715$ and $X_1=15$, $-17$, $0$ with the probabilities $17\theta$, $15\theta$, $1-32\theta$. For $p=q=4.5$ let $Y=-10$, $1$, $60$, $0$ with the probabilities
+$0.1$, $0.82$, $0.003$, $0.077$ and $X_1=13$, $-9$, $0$ with the probabilities $9\theta$, $13\theta$, $1-22\theta$.
+
+\smallskip\noindent\emph{Why this happens.} The number $J(x)$ measures how much a rare error of size $x$ adds to the fifth moment, if its variance is given. At $x=12$ a negative error adds more: $J(-12)>J(12)=6658.9..$. At $x=16$ a positive error adds more: $J(16)>J(-16)=9378.0..$. Near the size where both add the same,
+a mixture of smaller negative errors and larger positive errors wins.
+
+\smallskip\noindent\emph{The step that fails.} Proposition~2.11 in \cite{P15} excludes such mixtures. In its proof a measure $H$ with masses at two points $c_1>0$ and $-c_2<0$ is changed to $H+t\Delta_\tau$ with
+$\Delta_\tau=\delta_{\tilde c_1}+\delta_{-\tilde c_2}-\delta_{c_1}-\delta_{-c_2}$, where $\tilde c_1$ and $\tilde c_2$ are close to $c_1$ and $c_2$. The proof shows that a certain moment has a positive second derivative with respect to $t$ at $t=0$, and concludes that this moment becomes
+larger for small $t$ of one of the two signs. But for $t<0$ the measure $H+t\Delta_\tau$ is negative at $\tilde c_1$ and $-\tilde c_2$. So only $t>0$ is allowed, and then the first derivative matters, too. We did not find a problem in the other steps, but we did not check all of them in
+detail. They suggest that for $p>5$ the right form with an additional summand is the last expression in \cite[Corollary~1.7]{P15}, with two independent Poisson variables. For $Y=0$ the theorem is true: this is Theorem~\ref{thm:main}, and Section~\ref{sec:five} has a new proof.
+
+\section{From sums to Poisson variables}\label{sec:poisson}
+
+Let $G=\sum_jg_j\delta_{x_j}$ be a finite measure with finitely many different points $x_j\ne0$ and masses $g_j>0$. Let $\Pi_j$ be independent Poisson variables with the means $g_j/x_j^2$. We put
+\begin{equation}\label{eq:YG}
+  Y_G=\sum_jx_j\Bigl(\Pi_j-\frac{g_j}{x_j^2}\Bigr),\qquad\text{so}\qquad\E e^{itY_G}=\exp\int\frac{e^{itx}-1-itx}{x^2}\,G(dx) .
+\end{equation}
+The numbers $x_j$ are the jumps. We have $\E Y_G=0$, $\E Y_G^2=G(\RR)$ and $\E Y_G^4=3G(\RR)^2+\int x^2dG$. For $G=\lambda\delta_1$ we get $Y_G=\Pi_\lambda-\lambda$. We call $G$ \emph{one-sided} if all $x_j$ are positive.
+
+\begin{lemma}\label{lem:poisson}
+Let $p\ge q\ge3$, and let $X_1,\dots,X_n$ be independent with mean zero and finitely many values. Let $G$ be the measure with the mass $x^2\sum_i\PP(X_i=x)$ at every value $x\ne0$. Then $G(\RR)=B$, $\int|x|^{p-2}dG=A$ and
+$\E|S|^q\le\E|Y_G|^q$.
+\end{lemma}
+
+This is known (Utev \cite[Theorem~4]{Utev}, see \cite[Theorem~A]{P15}). Here is a short proof.
+
+\begin{proof}
+The first two claims are clear. Let $f(x)=|x|^q$. Let $X$ be one of the $X_i$, let $Y$ be a variable with finite moments that is independent of all copies of $X$, and let $g_k=\E f(Y+X^{(1)}+\dots+X^{(k)})$ with independent copies $X^{(1)},X^{(2)},\dots$ of $X$. For $k\ge1$ the number
+$g_{k+1}-2g_k+g_{k-1}$ is the mean of $\psi_y(X')$, where $X'$ is a copy of $X$, $y$ is a value of $Y+X^{(1)}+\dots+X^{(k-1)}$ and $\psi_y(z)=\E\bigl(f(y+X+z)-f(y+X)-f(y+z)+f(y)\bigr)$. We have $\psi_y(0)=0$, and
+$\psi_y''(z)=\E f''(y+z+X)-f''(y+z)\ge0$, because $f''$ is convex and $\E X=0$. So $\E\psi_y(X')\ge\psi_y(0)=0$. Hence the sequence $(g_k)$ is convex, and $\E g_N\ge g_1$ for a Poisson variable $N$ with mean $1$ that is independent of the rest. In this way we replace one $X_i$ after the
+other by a sum of $N$ copies of it. Such a sum has the same distribution as $\sum_xx\,\Pi_{i,x}$ with independent Poisson variables $\Pi_{i,x}$ with the means $\PP(X_i=x)$. Since $\E X_i=0$, the result is $Y_G$.
+\end{proof}
+
+\begin{lemma}\label{lem:limit}
+Let $p>2$ and $A,B>0$, and let $c$ and $\lambda$ be as in \eqref{eq:cl}. For all large $n$ there are independent variables $X_1,\dots,X_n$ with mean zero, $\sum\E|X_i|^p=A$ and $\sum\E X_i^2=B$ such that $\E|X_1+\dots+X_n|^q\to c^q\,\E|\Pi_\lambda-\lambda|^q$ as $n\to\infty$, for every $q>0$.
+\end{lemma}
+
+\begin{proof}
+Let $X_i=\gamma(\xi_i-\vartheta)$ with $\gamma>0$ and independent $\xi_i$, where $\xi_i$ is $1$ with probability $\vartheta$ and $0$ otherwise. The conditions are $n\gamma^2\vartheta(1-\vartheta)=B$ and $\gamma^{p-2}\bigl((1-\vartheta)^{p-1}+\vartheta^{p-1}\bigr)=A/B$. The second one gives $\gamma$ as a
+continuous function of $\vartheta$ with $\gamma\to c$ for $\vartheta\to0$. So for large $n$ there is a solution $\vartheta=\vartheta_n$ of the first one, with $\vartheta_n\to0$ and $n\vartheta_n\to B/c^2=\lambda$. By Poisson's theorem $\xi_1+\dots+\xi_n$ tends to $\Pi_\lambda$ in distribution, and all moments are bounded.
+\end{proof}
+
+So the supremum in Theorem~\ref{thm:main} is at least $c^q\,\E|\Pi_\lambda-\lambda|^q$. For the upper bound we may assume that all $X_i$ have finitely many values, because every $X_i$ is a limit in $L_p$ of such variables
+with mean zero. If we divide all $X_i$ by $c$, then $A$ and $B$ both become $\lambda$. So by Lemma~\ref{lem:poisson} it is enough to prove for $p\ge q\ge4$ and all $\lambda>0$ that
+\begin{equation}\label{eq:goal}
+  \E|Y_G|^q\le\E|\Pi_\lambda-\lambda|^q\qquad\text{if}\quad G(\RR)=\int|x|^{p-2}dG=\lambda .
+\end{equation}
+For $q=4$ this is true, because $\int x^2dG\le\lambda$ by H\"older's inequality.
+
+\begin{proof}[Proof of Corollary~\textup{\ref{cor:constant}}]
+For $A=B=1$ we have $c=\lambda=1$, so the best constant is at least $\E|\Pi_1-1|^p$. Conversely, let $\max(A,B^{p/2})=1$ and $\delta>0$. We add further independent variables with mean zero to the $X_i$ such that $A$ and $B$ both become $1+\delta$. This is possible with sufficiently many variables that have the
+values $\pm a$ and $0$ only. By Jensen's inequality $\E|S|^p$ does not decrease. So it is at most the supremum for $A=B=1+\delta$, which tends to $\E|\Pi_1-1|^p$ as $\delta\to0$.
+\end{proof}
+
+\section{The proof for $p\ge q\ge5$}\label{sec:five}
+
+We write $y\pw r=|y|^r\sgn y$. The first lemma compares $Y_G$ with a normal variable.
+
+\begin{lemma}\label{lem:three}
+Let $G$ be one-sided. Let $\varphi$ be a function with $|\varphi''(y)|\le C(1+|y|)^C$ for some $C$ whose second derivative $\varphi''$ is nondecreasing. Then $\E\varphi(Y_G)\ge\E\varphi(\sqrt{G(\RR)}\,Z)$. If $\varphi$ is also odd, then $\E\varphi(Y_G)\ge0$.
+\end{lemma}
+
+\begin{proof}
+Let $\beta=\sqrt{G(\RR)}$, and let $Y_s=\sqrt{1-s}\,\beta Z+Y_{sG}$ for $0\le s\le1$, with independent summands. Then
+\begin{align*}
+  \frac d{ds}\,\E\varphi(Y_s)&=\int\E\,\frac{\varphi(Y_s+x)-\varphi(Y_s)-x\varphi'(Y_s)}{x^2}\,G(dx)-\frac{\beta^2}2\,\E\varphi''(Y_s)\\
+  &=\int\!\int_0^1(1-\theta)\,\E\bigl(\varphi''(Y_s+\theta x)-\varphi''(Y_s)\bigr)\,d\theta\,G(dx) .
+\end{align*}
+This is not negative, because all jumps $x$ are positive.
+\end{proof}
+
+For $r\ge2$ the function $y\pw r$ is odd, and its second derivative $r(r-1)y\pw{r-2}$ is nondecreasing. (For $r=2$ it is $2\sgn y$, which is good enough for the lemma.) This is the only reason why we need $q\ge5$ in this section.
+
+\begin{lemma}\label{lem:flip}
+Let $q\ge5$, and let $Y_1=Y_{G_1}$ and $Y_2=Y_{G_2}$ be independent, with one-sided $G_1$ and $G_2$. Then $\E|Y_1-Y_2|^q\le\E|Y_1+Y_2|^q$.
+\end{lemma}
+
+\begin{proof}
+Let $\Phi(y)=\E|Y_2+y|^q-\E|Y_2-y|^q$. This function is odd, and $\Phi'''(y)=q(q-1)(q-2)\,\E\bigl((Y_2+y)\pw{q-3}+(Y_2-y)\pw{q-3}\bigr)$. For fixed $y$ the function $s\mapsto(s+y)\pw{q-3}+(s-y)\pw{q-3}$ is odd, and its second derivative is nondecreasing.
+So $\Phi'''\ge0$ by Lemma~\ref{lem:three}. We apply this lemma once more, now to $\Phi$ and $Y_1$, and get $\E\Phi(Y_1)\ge0$.
+\end{proof}
+
+\begin{lemma}\label{lem:shift}
+Let $r\ge1$ and $s\ge0$, let $G$ be one-sided, and let $Y=Y_G$. Then $\E(Y+s)\pw{r+1}\ge0$ and $\E Y|Y+s|^r\ge0$.
+\end{lemma}
+
+\begin{proof}
+For $s=0$ both claims are Lemma~\ref{lem:three} for $\varphi(y)=y\pw{r+1}$. The first claim follows for all $s\ge0$, because $y\pw{r+1}$ is increasing. For the second claim with $s>0$ let $(Y^t)_{0\le t\le1}$ be the process $Y^t=\sum_jx_j\bigl(\Pi_j(t)-tg_jx_j^{-2}\bigr)$ with independent Poisson
+processes $\Pi_j(t)$ of intensity $g_jx_j^{-2}$. So $Y^1$ is distributed as $Y$, and $Y^t$ as $Y_{tG}$. For a Poisson variable $\Pi$ with mean $\theta$ and any $h$ we have $\E(\Pi-\theta)h(\Pi)=\theta\,\E\bigl(h(\Pi+1)-h(\Pi)\bigr)$. This gives
+\[
+  \E Y^t|Y^t+s|^r=t\,\E Q(s+Y^t),\qquad Q(y)=\int\frac{|y+x|^r-|y|^r}x\,G(dx) .
+\]
+We have $Q(y)\ge0$ for $y\ge0$. The path $s+Y^t$ starts at $s>0$, moves down continuously and jumps only upwards. So it cannot become negative before it is $0$. Let $R$ be the first time $t$ with $s+Y^t=0$ (and $R=\infty$ if there is none). After the time $R$ the process starts afresh. Hence
+\[
+  \E Q(s+Y^1)=\E\bigl(Q(s+Y^1);\,R>1\bigr)+\int_{[0,1]}\E Q(Y^{1-\rho})\;\PP(R\in d\rho) .
+\]
+The first term is not negative, because $s+Y^1>0$ for $R>1$. In the second one $\E Q(Y^t)=t^{-1}\E Y^t|Y^t|^r\ge0$ for $t>0$ by the case $s=0$, and $Q(0)\ge0$.
+\end{proof}
+
+\begin{lemma}\label{lem:concave}
+Let $q\ge5$, let $G$ be one-sided, $Y=Y_G$, and $J(x)=x^{-2}\,\E\bigl(|Y+x|^q-|Y|^q-qx\,Y\pw{q-1}\bigr)$ for $x>0$. Then $J(x)$ is a nondecreasing and concave function of $x^{q-2}$.
+\end{lemma}
+
+\begin{proof}
+We have $J(x)=q(q-1)\int_0^1(1-\theta)\,\E|Y+\theta x|^{q-2}d\theta$, so $J'(x)=q(q-1)(q-2)\int_0^1(1-\theta)\theta\,\E(Y+\theta x)\pw{q-3}d\theta\ge0$ by Lemma~\ref{lem:shift}. Let $D=x\frac d{dx}$. The second derivative of $J$ with respect to $x^{q-2}$ has the sign of
+$x^2J''-(q-3)xJ'=D(D-q+2)J=x^{-2}(D-2)(D-q)(x^2J)$. From $(D-q)|Y+x|^q=-qY(Y+x)\pw{q-1}$ we get
+\begin{align*}
+  (D-2)(D-q)(x^2J)&=q(q-1)\,\E Y\Bigl(2\int_0^x|Y+s|^{q-2}ds-x|Y+x|^{q-2}-x|Y|^{q-2}\Bigr)\\
+  &=-q(q-1)(q-2)(q-3)\int_0^xs(x-s)\,\E Y|Y+s|^{q-4}\,ds\le0 .
+\end{align*}
+The second line is the error term of the trapezoidal rule, and the sign comes from Lemma~\ref{lem:shift}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:goal} for $q\ge5$]
+Let $G$ be as in \eqref{eq:goal}. Then $Y_G=Y_1-Y_2$, where $Y_1$ and $Y_2$ collect the positive and the negative jumps. By Lemma~\ref{lem:flip} we may replace every jump $x_j$ by $|x_j|$. So let $G$ be one-sided. For $0\le s\le1$ let $G_s=(1-s)G+s\lambda\delta_1$, and let $J_s$ be the function
+$J$ of Lemma~\ref{lem:concave} for $Y=Y_{G_s}$. As in the proof of Lemma~\ref{lem:three}
+\[
+  \frac d{ds}\,\E|Y_{G_s}|^q=\lambda J_s(1)-\int J_s(x)\,G(dx) .
+\]
+By Lemma~\ref{lem:concave} $J_s(x)$ is a nondecreasing concave function of $x^{q-2}$, and $x^{q-2}$ is a concave function of $x^{p-2}$, because $q\le p$. So $J_s(x)$ is a concave function of $x^{p-2}$. By Jensen's inequality for the probability measure $G/\lambda$ and by $\int x^{p-2}dG=\lambda$ the derivative is not
+negative. For $s=1$ we have $Y_{G_1}=\Pi_\lambda-\lambda$.
+\end{proof}
+
+\section{The case $4<q<6$}\label{sec:four}
+
+For $4<q<5$ the second derivative of $y\pw{q-3}$ is not monotone, and Lemma~\ref{lem:three} does not help. We now use a different method. It works for $4<q<6$.
+
+Let $4<q<6$, and let $\lambda$ and $G$ be as in \eqref{eq:goal}. By H\"older's inequality we have $\int|x|^{q-2}dG\le\lambda$ and $\int x^2dG\le\lambda$. Let $\kappa=\lambda-\int x^2dG$, so $\kappa\ge0$.
+
+\smallskip\noindent\emph{Moments as integrals.} There is a constant $c_q>0$ with
+\begin{equation}\label{eq:power}
+  |x|^q=c_q\int_0^\infty\Bigl(1-\frac{t^2x^2}2+\frac{t^4x^4}{24}-\cos tx\Bigr)\frac{dt}{t^{q+1}}\qquad(x\in\RR) .
+\end{equation}
+Indeed, the integrand is not negative, it is $O(t^{5-q})$ for small $t$ and $O(t^{3-q})$ for large $t$, and the substitution of $t/|x|$ for $t$ shows that the integral is a multiple of $|x|^q$. For $t,x>0$ let
+\[
+  U_t(x)=\frac{1-\cos tx}{x^2},\quad W_t(x)=\frac{tx-\sin tx}{x^2},\quad u=\int U_t(|x|)\,dG,\quad V=\int\sgn(x)\,W_t(|x|)\,dG .
+\]
+Then $\E e^{itY_G}=e^{-u-iV}$ by \eqref{eq:YG}. We take the mean of \eqref{eq:power} over the values of $Y_G$, and we also integrate \eqref{eq:power} with respect to $x^{-2}G(dx)$. Since $\E Y_G^2=\lambda$ and $\E Y_G^4=3\lambda^2+\int x^2dG$, the difference is
+\[
+  \E|Y_G|^q-\int|x|^{q-2}dG=c_q\int_0^\infty\Bigl(1-u-e^{-u}\cos V+\frac{\lambda^2t^4}8\Bigr)\frac{dt}{t^{q+1}} .
+\]
+For $G=\lambda\delta_1$ we have $u=u_0=\lambda z$ and $V=V_0=\lambda w$ with $z=1-\cos t$ and $w=t-\sin t$. We subtract the two formulas and use $\int|x|^{q-2}dG\le\lambda$. This gives
+\begin{equation}\label{eq:delta}
+  \E|\Pi_\lambda-\lambda|^q-\E|Y_G|^q\ge c_q\int_0^\infty\Delta_t\,\frac{dt}{t^{q+1}},\qquad\Delta_t=(e^{-u}\cos V+u)-(e^{-u_0}\cos V_0+u_0) .
+\end{equation}
+We will see that $\Delta_t\ge0$ for small $t$. This is not always true for large $t$, so we have to compare integrals.
+
+\smallskip\noindent\emph{Expansion at the point $1$.} Let $\eta(x)=(x^2-1)/2$, $z'=t\sin t-2z$ and $w'=tz-2w$. Then $z'$ and $w'$ are the derivatives of $U_t$ and $W_t$ at $x=1$. So the functions
+\[
+  \hat U_t=U_t-z-z'\eta,\qquad\hat W_t=W_t-w-w'\eta,\qquad\hat Q_t=W_t^2-w^2-2ww'\eta
+\]
+have a double zero at $x=1$. If $F$ is a function on $(0,\infty)$ for which $F_\infty=\lim_{x\to\infty}x^{-2}F(x)$ exists, then we write $\langle F\rangle=\int F(|x|)\,G(dx)+\kappa F_\infty$. This is linear in $F$, and it is not negative for $F\ge0$. Since $\int\eta(|x|)\,G(dx)=-\kappa/2$, we have
+\begin{equation}\label{eq:lin}
+  u-u_0=\langle\hat U_t\rangle,\quad\int W_t(|x|)\,dG-V_0=\langle\hat W_t\rangle,\quad\lambda\int W_t(|x|)^2\,dG-V_0^2=\lambda\langle\hat Q_t\rangle .
+\end{equation}
+
+\begin{lemma}\label{lem:signs}
+Let $x>0$. \textup{(a)} For $0<t\le2\pi$ we have $z'\le0$ and $\hat U_t(x)\ge0$. \textup{(b)} For $0<t\le\pi$ we have $w'\ge0$ and $\hat W_t(x)\le0$. \textup{(c)} $W_t(x)/t^3$ is a nonincreasing function of $t$.
+\end{lemma}
+
+\begin{proof}
+(a) Let $F(s)=(1-\cos\sqrt s)/s$. Then $U_t(x)=t^2F(t^2x^2)$ and $z'=2t^4F'(t^2)$, and $z+z'\eta(x)$ comes from the tangent of $F$ at $t^2$. With $y=\sqrt s$ we get $F''(s)=n(y)/(4y^6)$, where $n(y)=y^2\cos y-5y\sin y+8-8\cos y$. We have $n(0)=n'(0)=0$ and $n''(y)=y(\sin y-y\cos y)\ge0$ for $y\le4.49$.
+For $4.49\le y\le\frac32\pi$ we have $\cos y\ge-0.23$ and $\sin y\le-0.97$, so $n(y)>0$, and for $\frac32\pi\le y\le2\pi$ all terms of $n$ are $\ge0$. So $F$ is convex on $[0,4\pi^2]$. Moreover $F\ge0=F(4\pi^2)$. So $F$ is nonincreasing on $[0,4\pi^2]$, and on $[0,\infty)$ it is not below its tangents at points of $(0,4\pi^2]$.
+
+(b) Let $H(s)=(\sqrt s-\sin\sqrt s)/s$, so $W_t(x)=t^2H(t^2x^2)$ and $w'=2t^4H'(t^2)$. Now $H''(s)=m(y)/(4y^6)$ with $m(y)=3y+y^2\sin y+5y\cos y-8\sin y$. We have $m(0)=m'(0)=0$ and $m''(y)=-y(\cos y+y\sin y)$. This is $\le0$ up to a point $y_1\in(2,\pi)$ and $\ge0$ on $[y_1,\pi]$, and $m'(\pi)=6-\pi^2<0$. So $m'\le0$ and $m\le0$ on $[0,\pi]$, and $H$ is concave on $[0,\pi^2]$. We
+have $H'(\pi^2)=0$, and $H(s)\le1/\pi=H(\pi^2)$ for $s\ge\pi^2$, because $\pi|\sin y|\le y(y-\pi)$ for $y\ge\pi$. So $H$ is nondecreasing on $[0,\pi^2]$, and on $[0,\infty)$ it is not above its tangents at points of $(0,\pi^2]$.
+
+(c) The derivative of $(y-\sin y)/y^3$ is $(3\sin y-2y-y\cos y)/y^4\le0$, because $\sin y\le y(2+\cos y)/3$ for $y\ge0$.
+\end{proof}
+
+\begin{lemma}\label{lem:cosine}
+Let $\sigma(v)=\min\{(1-\cos v)/v,\,\sin v\}$ and $0<V_0\le\pi$. \textup{(a)} If $|V|\le V_0$, then $\cos V-\cos V_0\ge\sigma(V_0)(V_0-|V|)$. \textup{(b)} For all real $V$ we have $\cos V_0-\cos V\le\frac{\sin V_0}{2V_0}(V^2-V_0^2)$.
+\end{lemma}
+
+\begin{proof}
+(a) Let $D(v)=\cos v-\cos V_0-\sigma(V_0)(V_0-v)$. If $V_0>\pi/2$, then $D\ge0$ on $[\pi/2,V_0]$, because the cosine is convex there and $\sigma(V_0)\le\sin V_0$. On $[0,\min(V_0,\pi/2)]$ the function $D$ is concave, $D(0)\ge0$, and we have just seen that it is $\ge0$ at the other end point.
+(b) The function $-\cos\sqrt s$ is concave for $\sqrt s\le4.49$. So the claim is true for $|V|\le4.49$. For $|V|=\pi$ it says that the right side is at least $1+\cos V_0$. So it is true for $|V|\ge\pi$, too.
+\end{proof}
+
+\noindent\emph{A linear lower bound.} Let $T>0$ be the solution of $\lambda(T-\sin T)=\pi$. So $V_0\le\pi$ if and only if $t\le T$. Let $k=\lambda\sin(V_0)/(2V_0)$. We write $a^+=\max(a,0)$ and $a^-=\max(-a,0)$, and let $\chi=1$ for $t>2\pi$ and $\chi=0$ for $t\le2\pi$. We define two functions $\ell_t(x)$ and $n_t(x)$. For
+$0<t\le\min(T,\pi)$ let
+\[
+  \ell_t=(1-e^{-u_0})\,\hat U_t-e^{-u_0}\sigma(V_0)\,\hat W_t,\qquad n_t=2e^{-u_0}\sigma(V_0)\,(t/T)^3\,W_T .
+\]
+For $\pi<t\le T$ let $n_t=0$ and
+\[
+  \ell_t=(1-e^{-u_0})\,\hat U_t-e^{-u_0}k\,\hat Q_t-\chi\bigl((1-\cos V_0)\,\hat U_t^-+u_0k\,\hat Q_t^+\bigr) .
+\]
+For $t>T$ let
+\[
+  \ell_t=(1-e^{-u_0})\,\hat U_t-e^{-u_0}\,|\hat W_t|-2\chi\,\hat U_t^-,\qquad n_t=-2e^{-u_0}\,W_t .
+\]
+
+\begin{lemma}\label{lem:linear}
+Let $V_\pm(t)=\int_{\pm x>0}W_t(|x|)\,G(dx)$. If $V_-(T)\le V_+(T)$, then $\Delta_t\ge\langle\ell_t\rangle+\int_{x<0}n_t(|x|)\,G(dx)$ for all $t>0$.
+\end{lemma}
+
+\begin{proof}
+With $\Phi(r)=e^{-r}-1+r$ we have
+\[
+  \Delta_t=\bigl(\Phi(u)-\Phi(u_0)\bigr)+e^{-u_0}(\cos V-\cos V_0)+(e^{-u_0}-e^{-u})(1-\cos V) .
+\]
+Since $\Phi$ is convex, the first term is at least $(1-e^{-u_0})(u-u_0)=(1-e^{-u_0})\langle\hat U_t\rangle$. For $t\le2\pi$ we have $u\ge u_0$ by Lemma~\ref{lem:signs}(a), and the last term is not negative. For $t>2\pi$ we use $e^{-u}-e^{-u_0}\le(u_0-u)^+\le\langle\hat U_t^-\rangle$ and $(u_0-u)^+\le u_0$. So the last term is at least $-2\langle\hat U_t^-\rangle$, and also at least
+$-(1-\cos V_0)\langle\hat U_t^-\rangle-u_0(\cos V_0-\cos V)^+$. For the middle term let $V_\#=V_++V_-=\int W_t(|x|)\,G(dx)$. Then $|V|=V_\#-2\min(V_+,V_-)$.
+
+\emph{Let $t\le\min(T,\pi)$.} By \eqref{eq:lin} and Lemma~\ref{lem:signs}(b) $V_0-V_\#=\langle-\hat W_t\rangle\ge0$. By Lemma~\ref{lem:signs}(c) and by the assumption $\min(V_+,V_-)\ge(t/T)^3\,V_-(T)$. So $\cos V-\cos V_0\ge\sigma(V_0)\bigl(\langle-\hat W_t\rangle+2(t/T)^3V_-(T)\bigr)$ by Lemma~\ref{lem:cosine}(a).
+
+\emph{Let $\pi<t\le T$.} By the Cauchy-Schwarz inequality $V^2\le V_\#^2\le\lambda\int W_t(|x|)^2\,G(dx)$. So $\cos V_0-\cos V\le k\langle\hat Q_t\rangle\le k\langle\hat Q_t^+\rangle$ by Lemma~\ref{lem:cosine}(b).
+
+\emph{Let $t>T$.} Then $|\cos V-\cos V_0|\le\bigl||V|-V_0\bigr|\le|V_\#-V_0|+2\min(V_+,V_-)\le\langle|\hat W_t|\rangle+2V_-(t)$.
+\end{proof}
+
+\begin{proposition}\label{prop:two}
+For all $\lambda>0$, $x>0$ and $\tau>0$ we have
+\begin{equation}\label{eq:PN}
+  \textup{(P)}\quad\int_0^\tau\ell_t(x)\,\frac{dt}{t^5}\ge0\qquad\text{and}\qquad\textup{(N)}\quad\int_0^\tau\bigl(\ell_t(x)+n_t(x)\bigr)\frac{dt}{t^5}\ge0 .
+\end{equation}
+\end{proposition}
+
+This proposition does not contain $q$. Its proof is the computer-assisted part, see the next section. The integrals converge, because $\ell_t(x)$ and $n_t(x)$ are $O(t^6)$ for $t\to0$.
+
+\begin{proof}[Proof of \eqref{eq:goal} for $4<q<6$]
+If we reflect $G$, then $Y_G$ becomes $-Y_G$. So we may assume that $V_-(T)\le V_+(T)$. Let $L_t$ be the lower bound for $\Delta_t$ in Lemma~\ref{lem:linear}, and let $I(\tau)=\int_0^\tau L_t\,t^{-5}dt$. If we divide (P) by $x^2$ and let $x\to\infty$, then we get (P) for the limits
+$(\ell_t)_\infty$, too. So $I(\tau)\ge0$ for all $\tau>0$. Since $t^{4-q}=(q-4)\int_t^\infty\tau^{3-q}d\tau$, we have
+\[
+  \int_0^\infty\Delta_t\,\frac{dt}{t^{q+1}}\ge\int_0^\infty L_t\,\frac{dt}{t^{q+1}}=(q-4)\int_0^\infty\tau^{3-q}\,I(\tau)\,d\tau\ge0 .
+\]
+The integrals converge absolutely, because $L_t$ is $O(t^6)$ for $t\to0$ and $O(t)$ for $t\to\infty$. Now \eqref{eq:goal} follows from \eqref{eq:delta}.
+\end{proof}
+
+With Section~\ref{sec:five} and Lemma~\ref{lem:limit} this completes the proof of Theorem~\ref{thm:main}, up to Proposition~\ref{prop:two}.
+
+\section{The two inequalities}\label{sec:computer}
+
+We first prove three facts by hand. They leave a set of parameters $(\lambda,x)$ that a computer can treat.
+
+\smallskip\noindent\emph{Step 1: If $t\le1$ and $t>T$, then $\ell_t(x)\ge0$.} Let $F$ and $H$ be as in the proof of Lemma~\ref{lem:signs}, $s=t^2x^2$ and $s_0=t^2$. Then $\hat U_t(x)=t^2R_F$ and $-\hat W_t(x)=t^2R_H$, where $R_F\ge0$ and $R_H\ge0$ are the distances of $F(s)$ and $H(s)$ from the
+tangents at $s_0$. The power series of $F$ gives $F''\ge0.0016$ on $[0,9]$ and $F'(s_0)\le-0.038$. So $R_F\ge0.0008(s-s_0)^2$ for $s\le9$. For $s\ge9$ we have $R_F\ge0.0056s$: for $s\le4\pi^2$ by convexity, and for larger $s$ because $F(s)\ge0$ and $F(s_0)\le\frac12$. The formula for $H''$
+gives $|H''(s)|\le5s^{-3/2}$ for all $s$, and $|H''(s)|\le0.06s^{-3/2}$ for $s\le1$. So $R_H\le2.5(s-s_0)^2/t^3$. (For $s\le s_0/4$ use $R_H\le H(s_0)\le t/6$.) For $s\ge9$ we have $R_H\le H(s_0)+H'(s_0)s\le0.102s/t$. Hence $|\hat W_t(x)|\le3125\,t^{-3}\,\hat U_t(x)$ in all cases. But $t>T$ means
+$\lambda w>\pi$, so $u_0>\pi z/w\ge\frac{3\pi}t(1-\frac{t^2}{12})>8.6/t$ and $e^{u_0}-1\ge3125\,t^{-3}$. So $e^{-u_0}|\hat W_t(x)|\le(1-e^{-u_0})\hat U_t(x)$.
+
+\smallskip\noindent\emph{Step 2: \textup{(N)} follows from \textup{(P)} if $\lambda\le0.02$ and $x\ge0.05$.} For $\tau\le T$ this is clear, because $n_t\ge0$ for $t\le T$. For $\tau>T$ it is enough that
+\begin{equation}\label{eq:gain}
+  \frac{W_T(x)}{T^3}\int_0^{\min(T,\pi)}e^{-u_0}\sigma(V_0)\,\frac{dt}{t^2}\ge\int_T^\infty e^{-u_0}\,W_t(x)\,\frac{dt}{t^5} .
+\end{equation}
+Let $\gamma$ be the integral on the left. Here $T\ge\pi/\lambda-1>156$ and $\lambda T>3.12$. For $t\le\pi$ we have $e^{-u_0}\ge0.96$ and $\sigma(V_0)\ge0.499\,\lambda w$, and $\int_0^\pi wt^{-2}dt\ge\frac{\pi^2}{12}-\frac{\pi^4}{480}>0.619$. So $\gamma\ge0.29\lambda$. From $tx-1\le x^2W_t(x)\le tx+1$ and $Tx\ge7.8$ we see that the left side of \eqref{eq:gain} is at least
+$\frac1{xT^3}\bigl(1-\frac1{Tx}\bigr)T\gamma\ge\frac{0.78}{xT^3}$, and the right side is at most $\frac1{xT^3}\bigl(\frac13+\frac1{4Tx}\bigr)\le\frac{0.37}{xT^3}$.
+
+\smallskip\noindent\emph{Step 3: \textup{(N)} follows from \textup{(P)} if $\lambda\ge5$.} Again we need \eqref{eq:gain}. Here $T<1.63$, because $5(1.63-\sin1.63)>\pi$. By Lemma~\ref{lem:signs}(c) $W_t(x)\le(t/T)^3\,W_T(x)$ for $t\ge T$. So it is enough that $\gamma\ge h$ with $h=\int_T^\infty e^{-u_0}t^{-2}dt$.
+We have $\sigma(v)\ge\frac v2-\frac{v^3}{24}$ for $0\le v\le2.3$, $\frac{t^3}6-\frac{t^5}{120}\le w\le\frac{t^3}6$ and $z\le\frac{t^2}2$. For $t\le t_1=(13.8/\lambda)^{1/3}$ we have $V_0\le2.3$, so $t_1<T$. Hence
+\begin{align*}
+  \gamma&\ge\int_0^{t_1}e^{-\lambda t^2/2}\,\frac{\lambda t}{12}\,dt-\int_0^\infty e^{-\lambda t^2/2}\Bigl(\frac{\lambda t^3}{240}+\frac{\lambda^3t^7}{5184}\Bigr)dt\\
+  &\ge\frac1{12}\bigl(1-e^{-2.87\lambda^{1/3}}\bigr)-\frac1\lambda\Bigl(\frac1{120}+\frac1{108}\Bigr)>0.079 .
+\end{align*}
+For $h$ we first look at $t>\pi$, where $e^{-u_0}\le e^{-5z}$. We write $t=2\pi j+s$ with $j\ge1$ and $|s|\le\pi$. The mean of $(2\pi j+s)^{-2}$ and $(2\pi j-s)^{-2}$ increases with $|s|$, and $e^{-5(1-\cos s)}$ decreases with $|s|$. So by Chebyshev's inequality for monotone functions this part is at most
+$\frac{M}{\pi}$, where $M=0.1835..$ is the mean of $e^{-5(1-\cos s)}$ over a period. For $T<t<\pi$ we have $\lambda z\ge\lambda(1-\cos T)=\pi\,\frac{1-\cos T}{T-\sin T}\ge\frac{3\pi}T-\frac{\pi T}4$. So this part is at most $T^{-1}\exp(-\frac{3\pi}T+\frac{\pi T}4)$, which increases with $T$ and is at most $0.007$ for
+$T\le1.63$. Together $h<0.066<\gamma$.
+
+\smallskip\noindent\emph{Step 4: The computation.} It remains to show \textup{(P)} for all $\lambda,x>0$, and \textup{(N)} for $0.02\le\lambda\le5$ and all $x>0$ and for $\lambda\le0.02$ and $x\le0.05$. This is done by two programs, \file{verify.cpp} and \file{interval.cpp}. They share no code, and they use different boxes and different formulas. Each
+of them covers all these parameters by boxes. For every box it computes lower bounds for the integrals in \eqref{eq:PN} that are true for all $(\lambda,x)$ in the box and for all $\tau$, and it checks that they are positive.
+
+For this an interval for $t$ is divided into cells. In every cell the program computes a number that is a lower bound of $\ell_t(x)$, or of $\ell_t(x)+n_t(x)$, for all $t$ in the cell and all $(\lambda,x)$ in the box. It multiplies
+this number by the integral of $t^{-5}$ over the cell, and adds up. If the partial sums at the ends of all cells are positive, then the inequality is true for all $\tau$, because the bound has a constant sign in every cell. The part before the first cell is not negative by Lemma~\ref{lem:signs} and Step~1. After the last cell all negative terms are bounded by simple formulas.
+
+The coefficients in $\ell_t$ and $n_t$ are easy to bound in a box, because $(1-e^{-\lambda z})/\lambda$, $e^{-\lambda z}\sigma(\lambda w)/\lambda$, $e^{-\lambda z}\sin(\lambda w)/(\lambda w)$ and $e^{-\lambda z}/\lambda$ are nonincreasing functions of $\lambda$. If both $t\le T$ and $t>T$ occur in a cell and a box, then the smaller one of the two bounds is used. The functions
+$\hat U_t$, $\hat W_t$ and $\hat Q_t$ have a double zero at $x=1$, so near this point one has to divide them by $(x-1)^2$ or by $(x^2-1)^2$. Here the programs differ.
+\begin{itemize}
+\item The program \file{verify.cpp} uses Taylor's formula of order two in $t$ and $x$ with explicit bounds for the derivatives. These come from $\frac{1-\cos y}{y^2}=\int_0^1(1-\theta)\cos(\theta y)\,d\theta$ and $\frac{y-\sin y}{y^2}=\int_0^1(1-\theta)\sin(\theta y)\,d\theta$. It uses double precision, and every bound contains an allowance that is much larger than its rounding error.
+\item The program \file{interval.cpp} uses interval arithmetic with outward rounding, also for the sine, the cosine and the exponential function; only the final sums are added in double precision, with an explicit allowance. The variation in a box is bounded with the derivatives, which are computed in intervals, too. For $0.6\le x\le1.8$ it uses formulas without a singularity at $x=1$: if $E_1+iE_2=t^2\int_0^1(1-\theta)\,e^{it(1+\theta(x-1))}d\theta$, then
+\[
+  \frac{x^2\hat U_t(x)}{(x^2-1)^2}=z-\frac{t\sin t}2+\frac{E_1-\frac12t\sin t}{(x+1)^2},\qquad\frac{x^2\hat W_t(x)}{(x^2-1)^2}=w-\frac{tz}2+\frac{E_2-\frac12tz}{(x+1)^2},
+\]
+and $\hat Q_t=(w'\eta)^2+\hat W_t\cdot(W_t+w+w'\eta)$.
+\end{itemize}
+For very small $x$ both programs also use that the integral of $W_t(x)^2\,t^{-5}$ over all $t>0$ does not depend on $x$. It is $\int_0^\infty(y-\sin y)^2y^{-5}dy=\frac1{12}(4\log2-1)$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & \file{verify.cpp} & \file{interval.cpp}\\
+\midrule
+cells for $t$ & $84701$ in $[0.3,3000]$ & $14134$ in $[0.5,2000]$\\
+intervals for $x$ & $551$ & $826$\\
+intervals for $\lambda$ in (P) & $102$ & $386$\\
+intervals for $\lambda$ in (N) & $190$ & $384$\\
+$\rho$ for (P) & $0.073$ & $0.133$\\
+$\rho$ for (N) & $0.175$ & $0.129$\\
+\bottomrule
+\end{tabular}
+\caption{The two programs. The intervals for $\lambda$ in (N) cover $[0.02,5]$; there is one more, $(0,0.02]$, for $x\le0.05$. For $|x-1|\le0.002$ the program \file{verify.cpp} proves (N) for the integral of $n_t$ alone.}\label{tab:boxes}
+\end{table}
+
+Table~\ref{tab:boxes} shows the result. Every partial sum for $\tau\ge\pi$ is at least $\rho$ times the sum of its positive terms, and the partial sums for $\tau<\pi$ are not negative. So both inequalities are proved with a margin of several percent. By numerical integration at many points, the integral in (P) for $\tau\ge\min(T,\pi)$ is never smaller than $0.30$ times the one for
+$\tau=\min(T,\pi)$.\qed
+
+\section{Two questions, and the programs}
+
+\noindent\emph{Question 1.} Is there a proof for $4<q<5$ without a computer? By the arguments of Section~\ref{sec:five} it would be enough to show two inequalities for centered compound Poisson variables $Y$, $Y_1$, $Y_2$ that have only positive jumps: $\E Y|Y|^a\ge0$ for $0<a<1$, and Lemma~\ref{lem:flip} for $4<q<5$. In all our numerical tests they are true.
+
+\smallskip\noindent\emph{Question 2.} What is the supremum of $\E|Y+S|^p$ for given $A$, $B$ and $Y$ with $\E Y=0$? The formulas that were expected for $3<p<4$ and for $p>4$ are not true for all $Y$, see \cite[Theorem~4]{Companion} and Section~\ref{sec:extra}.
+
+\smallskip\noindent\emph{The programs.} The programs \file{verify.cpp} and \file{interval.cpp} (C++, no libraries, about five minutes and one minute) are part of the proof for $4<q<5$. They share no code, and each of them alone would be enough. Two Python programs without packages are not part of the proofs. The program \file{counterexample.py} checks Proposition~\ref{prop:extra} with exact fractions. The program \file{second\_check.py} shares no code with the others. It tests Theorem~\ref{thm:main} for random families of
+variables, the examples in Section~\ref{sec:extra}, the steps of Sections~\ref{sec:five} to~\ref{sec:computer} at random points, and the integrals in \eqref{eq:PN} by numerical integration.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BU}
+E. V. Bestsennaya and S. A. Utev, Supremum of an even moment of sums of independent random variables, \href{https://doi.org/10.1007/BF00970172}{\emph{Siberian Math. J.} \textbf{32} (1991)}, 139-141.
+
+\bibitem{IS01}
+R. Ibragimov and Sh. Sharakhmetov, The exact constant in the Rosenthal inequality for random variables with mean zero, \href{https://doi.org/10.1137/S0040585X97978762}{\emph{Theory Probab. Appl.} \textbf{46} (2002)}, 127-132
+(Russian original 2001).
+
+\bibitem{Companion}
+D. Ireland, The exact Rosenthal-type bound for mean-zero random variables and $3<p<4$, preprint, 2026.
+
+\bibitem{NO}
+B. Naimark and E. Ostrovsky, Exact constants in the Rosenthal moment inequalities for sums of independent centered random variables, preprint, 2004, \href{https://arxiv.org/abs/math/0411614}{arXiv:math/0411614}.
+
+\bibitem{P15}
+I. Pinelis, Exact Rosenthal-type bounds, \href{https://doi.org/10.1214/14-AOP942}{\emph{Ann. Probab.} \textbf{43} (2015)}, 2511-2544,
+\href{https://arxiv.org/abs/1304.4609v5}{arXiv:1304.4609v5}.
+
+\bibitem{Rosenthal}
+H. P. Rosenthal, On the subspaces of $L^p$ $(p>2)$ spanned by sequences of independent random variables, \href{https://doi.org/10.1007/BF02771562}{\emph{Israel J. Math.} \textbf{8} (1970)}, 273-303.
+
+\bibitem{Utev}
+S. A. Utev, Extremal problems in moment inequalities (Russian), \emph{Limit Theorems of Probability Theory, Trudy Inst. Mat.} \textbf{5}, Nauka, Novosibirsk, 1985, 56-75.
+
+\end{thebibliography}
+
+\end{document}

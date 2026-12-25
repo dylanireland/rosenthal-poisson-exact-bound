@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The exact Rosenthal-type bound for mean-zero random variables and p > 4"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Let S be a sum of independent random variables X_1, ..., X_n with mean zero, A = sum E|X_i|^p and B = sum E X_i^2. This
+  repository has a paper that proves that for p >= 4 the largest value of E|S|^p for given A and B belongs to a centered
+  Poisson variable. So the best constant in Rosenthal's inequality is the p-th absolute moment of a Poisson variable with mean 1
+  minus 1, as Ibragimov and Sharakhmetov conjectured in 2001. New is the range 4 < p < 5, which Pinelis left open in 2015; this
+  part of the proof is computer-assisted. For p >= 5 there is a new short proof without a computer, and an example that shows that
+  a more general statement with an additional summand is not true. Not peer reviewed. The programs are under the MIT License. The
+  paper and the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - probability
+  - Rosenthal inequality
+  - best constant
+  - moments
+  - Poisson distribution
+  - computer-assisted proof
