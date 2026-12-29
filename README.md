@@ -77,8 +77,7 @@ not need them.
 The last line of each program has to be CONFIRMED. The Python programs need Python 3.8 or later and no other packages. The first one
 checks the example above with exact fractions and takes less than a second. The second one takes about ten seconds. It tests the theorem
 on 6000 random families of errors, and every step of the proofs at random points. The other two are the programs of the proof. They need
-a C++ compiler. The program interval.cpp takes about one minute of processor time and verify.cpp about five minutes and 500 MB of memory. All
-four run on GitHub after every change.
+a C++ compiler. The program interval.cpp takes about one minute of processor time and verify.cpp about five minutes and 500 MB of memory.
 
 How the work was made is stated in the Acknowledgments of the paper.
 
