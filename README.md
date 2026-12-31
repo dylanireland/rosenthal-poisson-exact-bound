@@ -37,9 +37,9 @@ For n = 2 this is 1/2, for n = 10 it is 2.844, and for large n it comes as close
 | p | largest average of the p-th power of S | who |
 | --- | --- | --- |
 | 2 < p <= 3 | A + B^(p/2) E abs(Z)^p, Z a standard normal variable | I. S. Tyurin [2], I. Pinelis [3] |
-| 3 < p < 4 | the same formula | companion paper [4] |
+| 3 < p < 4 | the same formula | P. Ivanisvili [7]; later also companion paper [4] |
 | p = 4, 6, 8, ... | Poisson variable (for p = 4 both formulas agree) | E. V. Bestsennaya and S. A. Utev [5] |
-| 4 < p < 5 | Poisson variable | this paper, computer-assisted |
+| 4 < p < 5 | Poisson variable | P. Ivanisvili [7] in two extreme cases; in general this paper (December 25, 2026, computer-assisted) and X. Chen and others [8] (December 26, 2026, another method) |
 | p >= 5 | Poisson variable | stated by I. Pinelis [3], new proof in this paper |
 
 That the constant above is the best one for all p >= 4 was conjectured by R. Ibragimov and Sh. Sharakhmetov in 2001 [6].
@@ -77,7 +77,7 @@ not need them.
 The last line of each program has to be CONFIRMED. The Python programs need Python 3.8 or later and no other packages. The first one
 checks the example above with exact fractions and takes less than a second. The second one takes about ten seconds. It tests the theorem
 on 6000 random families of errors, and every step of the proofs at random points. The other two are the programs of the proof. They need
-a C++ compiler. The program interval.cpp takes about one minute of processor time and verify.cpp about five minutes and 500 MB of memory.
+a C++ compiler. The program interval.cpp takes about one minute of processor time and verify.cpp about two to five minutes and 500 MB of memory.
 
 How the work was made is stated in the Acknowledgments of the paper.
 
@@ -88,11 +88,15 @@ How the work was made is stated in the Acknowledgments of the paper.
 2. I. S. Tyurin, [Some optimal bounds in the central limit theorem using zero biasing](https://doi.org/10.1016/j.spl.2011.11.010),
    Statist. Probab. Lett. 82 (2012), 514-518.
 3. I. Pinelis, [Exact Rosenthal-type bounds](https://arxiv.org/abs/1304.4609v5), Ann. Probab. 43 (2015), 2511-2544.
-4. D. Ireland, The exact Rosenthal-type bound for mean-zero random variables and 3 < p < 4, 2026.
+4. D. Ireland, [The exact Rosenthal-type bound for mean-zero random variables and 3 < p < 4](https://hexagonmath.org/2612.07589), 2026.
 5. E. V. Bestsennaya and S. A. Utev, [Supremum of an even moment of sums of independent random
    variables](https://doi.org/10.1007/BF00970172), Siberian Math. J. 32 (1991), 139-141.
 6. R. Ibragimov and Sh. Sharakhmetov, [The exact constant in the Rosenthal inequality for random variables with mean
    zero](https://doi.org/10.1137/S0040585X97978762), Theory Probab. Appl. 46 (2002), 127-132.
+7. P. Ivanisvili, [The exact Rosenthal bound for independent zero-mean summands when 3 <= p <= 4, and in the two extreme regimes when
+   4 < p < 5](https://paatai.github.io/ai-proofs/rosenthal-3-4/rosenthal-exact-bound.pdf), manuscript, October 27, 2026.
+8. X. Chen, H. Hu, Y. Hu, J. Li, W. Wang and L. Yang, [The completion of the exact Rosenthal bound and the transition at the fourth
+   moment](https://arxiv.org/abs/2612.42521), arXiv:2612.42521, December 26, 2026.
 
 ## License and citation
 

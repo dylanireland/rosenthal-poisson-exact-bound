@@ -39,7 +39,7 @@ const D BIG = 1e300;                // stands for lam = infinity
 
 // ---------- the functions a, b and their derivatives ----------
 D a0(D y) { if (y < 0.3) { D s = y*y; return 0.5 - s/24*(1 - s/30*(1 - s/56*(1 - s/90))); } return (1 - cos(y))/(y*y); }
-D b0(D y) { if (y < 0.3) { D s = y*y; return y/6*(1 - s/20*(1 - s/42*(1 - s/72))); } return (y - sin(y))/(y*y); }
+D b0(D y) { if (y < 0.3) { D s = y*y; return y/6*(1 - s/20*(1 - s/42*(1 - s/72*(1 - s/110)))); } return (y - sin(y))/(y*y); }
 D a1(D y) { if (y < 0.3) { D s = y*y; return -y/12*(1 - s/15*(1 - s*3/112*(1 - s*4/270))); } return sin(y)/(y*y) - 2*(1 - cos(y))/(y*y*y); }
 D b1(D y) { if (y < 0.3) { D s = y*y; return 1.0/6*(1 - 3*s/20*(1 - 5*s/126*(1 - 7*s/360))); } return (-1 - cos(y))/(y*y) + 2*sin(y)/(y*y*y); }
 // Bounds of |a'|, |b'|, |a''|, |b''|, |a'''|, |b'''| on [y, infinity). The constants 1/((j+1)(j+2)) come from

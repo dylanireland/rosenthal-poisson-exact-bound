@@ -37,7 +37,8 @@
 Let $S$ be a sum of independent random variables $X_1,\dots,X_n$ with mean zero, and let $A=\sum E|X_i|^p$ and $B=\sum E X_i^2$. We show that for $p\ge4$ the supremum of
 $E|S|^p$ for given $A$ and $B$ is $c^pE|\Pi-\lambda|^p$, where $\Pi$ is a Poisson variable with mean $\lambda$, $c^p\lambda=A$ and $c^2\lambda=B$. So the best constant in Rosenthal's
 inequality $E|S|^p\le C\max(A,B^{p/2})$ is $e^{-1}\sum_k|k-1|^p/k!$, as Ibragimov and Sharakhmetov conjectured in 2001. Together with a companion paper for $p\le4$ this settles
-the question for all $p>2$. New is the range $4<p<5$, which Pinelis left open in 2015. For $p\ge5$ Pinelis stated the formula in a more general form, with an additional independent
+the question for all $p>2$. The range $4<p<5$ was left open by Pinelis in 2015. Ivanisvili settled it in October 2026 if $\lambda$ is very small or very large. We treat all $\lambda$.
+One day after the first version of this paper, Chen, Hu, Hu, Li, Wang and Yang posted a different proof for $4<p<5$. For $p\ge5$ Pinelis stated the formula in a more general form, with an additional independent
 summand. We show by an example that the general form is not true, and that one step of its proof fails. The formula without the additional summand is true, and we give a new short proof
 for $p\ge5$. The proof for $4<p<5$ is computer-assisted: it reduces the claim to two inequalities for explicit integrals with two parameters, and these are verified by two
 programs without common code, one of them with interval arithmetic and outward rounding.
@@ -53,7 +54,7 @@ moments $\E|S|^p$ with $p>2$, which give more weight to rare large values, there
   \E|S|^p\le C_p\max\bigl(A,B^{p/2}\bigr),\qquad A=\sum_{i=1}^n\E|X_i|^p,\qquad B=\sum_{i=1}^n\E X_i^2 ,
 \end{equation}
 where $C_p$ depends on $p$ only, and not on $n$ or on the distributions. The inequality comes from the geometry of Banach spaces, and it is a standard tool in probability theory and
-statistics. The \emph{best constant} is the smallest $C_p$ for which \eqref{eq:rosenthal} is always true. The companion paper \cite{Companion} finds it for $2<p\le4$. Here we treat
+statistics. The \emph{best constant} is the smallest $C_p$ for which \eqref{eq:rosenthal} is always true. For $2<p\le4$ see \cite{Iv,Companion}. Here we treat
 $p\ge4$, where the answer has a different form.
 
 Let $\Pi_\lambda$ be a Poisson variable with mean $\lambda$, that is, $\PP(\Pi_\lambda=k)=e^{-\lambda}\lambda^k/k!$ for $k=0,1,2,\dots$. For $A,B>0$ let $c,\lambda>0$ be the numbers with
@@ -79,12 +80,12 @@ Table~\ref{tab:all} shows both results.
 \toprule
 range & supremum of $\E|S|^p$ & best constant in \eqref{eq:rosenthal} & where\\
 \midrule
-$2<p\le4$ & $A+B^{p/2}\,\E|Z|^p$ & $1+\E|Z|^p=1+\pi^{-1/2}\,2^{p/2}\,\Gamma\bigl(\frac{p+1}2\bigr)$ & \cite{Companion}\\
+$2<p\le4$ & $A+B^{p/2}\,\E|Z|^p$ & $1+\E|Z|^p=1+\pi^{-1/2}\,2^{p/2}\,\Gamma\bigl(\frac{p+1}2\bigr)$ & \cite{Iv,Companion}\\
 \addlinespace
 $p\ge4$ & $c^p\,\E|\Pi_\lambda-\lambda|^p$ & $\E|\Pi_1-1|^p=e^{-1}\sum_{k\ge0}|k-1|^p/k!$ & this paper\\
 \bottomrule
 \end{tabular}
-\caption{The exact bound for all $p>2$. Here $Z$ is a standard normal variable. For $p\le3$ the first line is due to Tyurin and Pinelis, see \cite{Companion}. For $p=4$ both lines give $A+3B^2$.}\label{tab:all}
+\caption{The exact bound for all $p>2$. Here $Z$ is a standard normal variable. For $p\le3$ the first line is due to Tyurin and Pinelis, and for $3<p<4$ to Ivanisvili \cite{Iv}, see \cite{Companion}. For $p=4$ both lines give $A+3B^2$.}\label{tab:all}
 \end{table}
 
 \begin{corollary}\label{cor:constant}
@@ -98,7 +99,12 @@ number of heads minus $1$. Then $S$ is a sum of $n$ independent errors with mean
 variables (Utev \cite{Utev}). If the $X_i$ only have mean zero, then the supremum was found for $p=4,6,8,\dots$ by Bestsennaya and Utev \cite{BU}. Ibragimov and Sharakhmetov
 \cite{IS01} found the best constant for these $p$, and conjectured that it is $\E|\Pi_1-1|^p$ for all $p\ge4$ (p.~130 there; see also \cite{NO}, where these numbers are studied). Pinelis \cite[Theorem~1.3]{P15} stated the formula
 of Theorem~\ref{thm:main} for $p\ge q\ge5$, in a more general form with an additional independent summand. About the rest Pinelis wrote: \emph{The cases $p\in(3,4)$ and $p\in(4,5)$
-remain open.} The first case is settled in \cite{Companion}, the second one here. So Corollary~\ref{cor:constant} completes the proof of the conjecture.
+remain open.}
+
+The first case was settled by Ivanisvili \cite{Iv} in October 2026; see also \cite{Companion}, which was found later. In the second case Ivanisvili proved the formula for $q=p$ if $\lambda$ is smaller than a very small number or larger than
+a very large number, both depending on $p$, and left the values between them open; these include $\lambda=1$, which gives the best constant. Theorem~\ref{thm:main} holds for all $\lambda$, so Corollary~\ref{cor:constant} completes the proof of the
+conjecture. The first version of this paper was public on December 25, 2026. On December 26 Chen, Hu, Hu, Li, Wang and Yang \cite{CHHLWY} posted a proof for $4<p<5$ and $q=p$, also for all $\lambda$. It does not mention this paper, and it uses
+different methods: Hermite interpolation, a contour integral and a logarithmic moment. It also shows that the extremal jump measure is unique up to reflection. We did not check that proof in detail. Neither of the two papers treats an additional summand for $p>4$.
 
 In Section~\ref{sec:extra} we show that the more general form in \cite{P15} is not true. The example is a variable with four values, for $p=5$. We also show which step of the proof in \cite{P15}
 fails. The same step is used there when there is no additional summand. In that case the formula is true, and Section~\ref{sec:five} has a new proof for all $p\ge q\ge5$. It is short, and
@@ -145,7 +151,7 @@ a mixture of smaller negative errors and larger positive errors wins.
 \smallskip\noindent\emph{The step that fails.} Proposition~2.11 in \cite{P15} excludes such mixtures. In its proof a measure $H$ with masses at two points $c_1>0$ and $-c_2<0$ is changed to $H+t\Delta_\tau$ with
 $\Delta_\tau=\delta_{\tilde c_1}+\delta_{-\tilde c_2}-\delta_{c_1}-\delta_{-c_2}$, where $\tilde c_1$ and $\tilde c_2$ are close to $c_1$ and $c_2$. The proof shows that a certain moment has a positive second derivative with respect to $t$ at $t=0$, and concludes that this moment becomes
 larger for small $t$ of one of the two signs. But for $t<0$ the measure $H+t\Delta_\tau$ is negative at $\tilde c_1$ and $-\tilde c_2$. So only $t>0$ is allowed, and then the first derivative matters, too. We did not find a problem in the other steps, but we did not check all of them in
-detail. They suggest that for $p>5$ the right form with an additional summand is the last expression in \cite[Corollary~1.7]{P15}, with two independent Poisson variables. For $Y=0$ the theorem is true: this is Theorem~\ref{thm:main}, and Section~\ref{sec:five} has a new proof.
+detail. They suggest that for $p>5$ the right form with an additional summand is the last expression in \cite[Corollary~1.7]{P15}, with two independent Poisson variables. Theorem~1.8 in \cite{P15}, on symmetric $X_i$, does not use this step. For $Y=0$ Theorem~1.3 is true: this is Theorem~\ref{thm:main}, and Section~\ref{sec:five} has a new proof.
 
 \section{From sums to Poisson variables}\label{sec:poisson}
 
@@ -359,7 +365,7 @@ This proposition does not contain $q$. Its proof is the computer-assisted part, 
 
 \begin{proof}[Proof of \eqref{eq:goal} for $4<q<6$]
 If we reflect $G$, then $Y_G$ becomes $-Y_G$. So we may assume that $V_-(T)\le V_+(T)$. Let $L_t$ be the lower bound for $\Delta_t$ in Lemma~\ref{lem:linear}, and let $I(\tau)=\int_0^\tau L_t\,t^{-5}dt$. If we divide (P) by $x^2$ and let $x\to\infty$, then we get (P) for the limits
-$(\ell_t)_\infty$, too. So $I(\tau)\ge0$ for all $\tau>0$. Since $t^{4-q}=(q-4)\int_t^\infty\tau^{3-q}d\tau$, we have
+$(\ell_t)_\infty$, too. Here limit and integral can be exchanged, because $x^{-2}|\ell_t(x)|\le Ct^6$ for all $x\ge1$ and $0<t\le\tau$, where $C$ depends on $\lambda$ and $\tau$, but not on $x$. So $I(\tau)\ge0$ for all $\tau>0$. Since $t^{4-q}=(q-4)\int_t^\infty\tau^{3-q}d\tau$, we have
 \[
   \int_0^\infty\Delta_t\,\frac{dt}{t^{q+1}}\ge\int_0^\infty L_t\,\frac{dt}{t^{q+1}}=(q-4)\int_0^\infty\tau^{3-q}\,I(\tau)\,d\tau\ge0 .
 \]
@@ -398,7 +404,7 @@ $T\le1.63$. Together $h<0.066<\gamma$.
 of them covers all these parameters by boxes. For every box it computes lower bounds for the integrals in \eqref{eq:PN} that are true for all $(\lambda,x)$ in the box and for all $\tau$, and it checks that they are positive.
 
 For this an interval for $t$ is divided into cells. In every cell the program computes a number that is a lower bound of $\ell_t(x)$, or of $\ell_t(x)+n_t(x)$, for all $t$ in the cell and all $(\lambda,x)$ in the box. It multiplies
-this number by the integral of $t^{-5}$ over the cell, and adds up. If the partial sums at the ends of all cells are positive, then the inequality is true for all $\tau$, because the bound has a constant sign in every cell. The part before the first cell is not negative by Lemma~\ref{lem:signs} and Step~1. After the last cell all negative terms are bounded by simple formulas.
+this number by the integral of $t^{-5}$ over the cell, and adds up. If the partial sums at the ends of all cells are positive, then the inequality is true for all $\tau$, because the bound has a constant sign in every cell. The part before the first cell is not negative by Lemma~\ref{lem:signs} and Step~1; for (N) we also use that $T>\frac12$ for $\lambda\le5$, so that $n_t\ge0$ there. After the last cell all negative terms are bounded by simple formulas.
 
 The coefficients in $\ell_t$ and $n_t$ are easy to bound in a box, because $(1-e^{-\lambda z})/\lambda$, $e^{-\lambda z}\sigma(\lambda w)/\lambda$, $e^{-\lambda z}\sin(\lambda w)/(\lambda w)$ and $e^{-\lambda z}/\lambda$ are nonincreasing functions of $\lambda$. If both $t\le T$ and $t>T$ occur in a cell and a box, then the smaller one of the two bounds is used. The functions
 $\hat U_t$, $\hat W_t$ and $\hat Q_t$ have a double zero at $x=1$, so near this point one has to divide them by $(x-1)^2$ or by $(x^2-1)^2$. Here the programs differ.
@@ -434,7 +440,7 @@ $\tau=\min(T,\pi)$.\qed
 
 \section{Two questions, and the programs}
 
-\noindent\emph{Question 1.} Is there a proof for $4<q<5$ without a computer? By the arguments of Section~\ref{sec:five} it would be enough to show two inequalities for centered compound Poisson variables $Y$, $Y_1$, $Y_2$ that have only positive jumps: $\E Y|Y|^a\ge0$ for $0<a<1$, and Lemma~\ref{lem:flip} for $4<q<5$. In all our numerical tests they are true.
+\noindent\emph{Question 1.} Is there a short proof for $4<q<5$ in the style of Section~\ref{sec:five}? (The proof in \cite{CHHLWY} for $q=p$ uses a table of integers in place of our two programs.) By the arguments of Section~\ref{sec:five} it would be enough to show two inequalities for centered compound Poisson variables $Y$, $Y_1$, $Y_2$ that have only positive jumps: $\E Y|Y|^a\ge0$ for $0<a<1$, and Lemma~\ref{lem:flip} for $4<q<5$. In all our numerical tests they are true.
 
 \smallskip\noindent\emph{Question 2.} What is the supremum of $\E|Y+S|^p$ for given $A$, $B$ and $Y$ with $\E Y=0$? The formulas that were expected for $3<p<4$ and for $p>4$ are not true for all $Y$, see \cite[Theorem~4]{Companion} and Section~\ref{sec:extra}.
 
@@ -454,8 +460,16 @@ E. V. Bestsennaya and S. A. Utev, Supremum of an even moment of sums of independ
 R. Ibragimov and Sh. Sharakhmetov, The exact constant in the Rosenthal inequality for random variables with mean zero, \href{https://doi.org/10.1137/S0040585X97978762}{\emph{Theory Probab. Appl.} \textbf{46} (2002)}, 127-132
 (Russian original 2001).
 
+\bibitem{CHHLWY}
+X. Chen, H. Hu, Y. Hu, J. Li, W. Wang, and L. Yang, The completion of the exact Rosenthal bound and the transition at the fourth moment, preprint, December 26, 2026,
+\href{https://arxiv.org/abs/2612.42521}{arXiv:2612.42521}.
+
 \bibitem{Companion}
-D. Ireland, The exact Rosenthal-type bound for mean-zero random variables and $3<p<4$, preprint, 2026.
+D. Ireland, The exact Rosenthal-type bound for mean-zero random variables and $3<p<4$, December 2026, \href{https://hexagonmath.org/2612.07589}{hexagon:2612.07589}.
+
+\bibitem{Iv}
+P. Ivanisvili, The exact Rosenthal bound for independent zero-mean summands when $3\le p\le4$, and in the two extreme regimes when $4<p<5$, manuscript, October 27, 2026,
+\href{https://paatai.github.io/ai-proofs/rosenthal-3-4/rosenthal-exact-bound.pdf}{paatai.github.io/ai-proofs}.
 
 \bibitem{NO}
 B. Naimark and E. Ostrovsky, Exact constants in the Rosenthal moment inequalities for sums of independent centered random variables, preprint, 2004, \href{https://arxiv.org/abs/math/0411614}{arXiv:math/0411614}.
