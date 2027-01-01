@@ -40,7 +40,7 @@ inequality $E|S|^p\le C\max(A,B^{p/2})$ is $e^{-1}\sum_k|k-1|^p/k!$, as Ibragimo
 the question for all $p>2$. The range $4<p<5$ was left open by Pinelis in 2015. Ivanisvili settled it in October 2026 if $\lambda$ is very small or very large. We treat all $\lambda$.
 One day after the first version of this paper, Chen, Hu, Hu, Li, Wang and Yang posted a different proof for $4<p<5$. For $p\ge5$ Pinelis stated the formula in a more general form, with an additional independent
 summand. We show by an example that the general form is not true, and that one step of its proof fails. The formula without the additional summand is true, and we give a new short proof
-for $p\ge5$, where the bound also holds for random vectors in a Hilbert space. The proof for $4<p<5$ is computer-assisted: it reduces the claim to two inequalities for explicit integrals with two parameters, and these are verified by two
+for $p\ge5$, where the bound also holds for random vectors in a Hilbert space; for $4<p<5$ we show that the best constant is the same for vectors. The proof for $4<p<5$ is computer-assisted: it reduces the claim to two inequalities for explicit integrals with two parameters, and these are verified by two
 programs without common code, one of them with interval arithmetic and outward rounding.
 \end{abstract}
 
@@ -114,11 +114,11 @@ fails. The same step is used there when there is no additional summand. In that 
 it needs no computer. The basic idea of \cite{P15}, to change the jumps of an infinitely divisible variable step by step, is also the basis of our proof.
 
 In Section~\ref{sec:vectors}, which was added in January 2027, we show that for $p\ge5$ the bound for $q=p$ is also true for random vectors in a Hilbert space. For symmetric vectors and $p\ge4$ it was known that the best constant in \eqref{eq:rosenthal} is the same as on
-the line; \cite{NO} attributes this to Utev \cite{Utev}. For $2<p\le4$ and vectors with mean zero see Ivanisvili \cite[Corollary~B]{Iv}. For $4<p<5$ the case of vectors that are not symmetric stays open in general. At the end of Section~\ref{sec:vectors} we prove the bound for vectors on two lines or on orthogonal lines, and we find the best constant in \eqref{eq:rosenthal} up to a factor $2$.
+the line; \cite{NO} attributes this to Utev \cite{Utev}. For $2<p\le4$ and vectors with mean zero see Ivanisvili \cite[Corollary~B]{Iv}. For $4<p<5$ the case of vectors that are not symmetric stays open in general. At the end of Section~\ref{sec:vectors} we prove the bound for vectors on two lines or on orthogonal lines, and we show that the best constant in \eqref{eq:rosenthal} is the same for vectors as on the line, with one more computation.
 
 \smallskip\noindent\emph{What rests on a computation.} The proof for $4<q<5$ is computer-assisted. In Section~\ref{sec:four} we reduce the claim by hand to Proposition~\ref{prop:two}. It says that
 two explicit integrals, which depend on two parameters, are never negative. Section~\ref{sec:computer} proves some cases of this proposition by hand. The other cases are verified by two programs without common code. Both compute
-lower bounds for whole boxes of parameters, and one of them uses interval arithmetic with outward rounding. No other proof in this paper uses a computer, in particular not the result for $q\ge5$ and not Proposition~\ref{prop:extra}. The results for random vectors and $4<p<5$ use Theorem~\ref{thm:main} for $q=p$, so they rest on the same computation.
+lower bounds for whole boxes of parameters, and one of them uses interval arithmetic with outward rounding. No other proof in this paper uses a computer, in particular not the result for $q\ge5$ and not Proposition~\ref{prop:extra}. The results for random vectors and $4<p<5$ use Theorem~\ref{thm:main} for $q=p$, so they rest on the same computation. Theorem~\ref{thm:vecconst} needs one more, which is described there.
 
 \section{An additional summand}\label{sec:extra}
 
@@ -576,7 +576,7 @@ So the best constant in \eqref{eq:rosenthal} for such vectors is at least $\E|\P
 By Corollary~\ref{cor:constant} and $\max(A,B^{p/2})\le A+B^{p/2}$, statement (ii) of Theorem~\ref{thm:linear} is true for $a=b=\E|\Pi_1-1|^p$. So (iii) is true. The lower bound holds already for vectors on a line.
 \end{proof}
 
-The factor $2$ disappears if one inequality for the function $G$ is true. Let
+We now remove the factor $2$. This needs one inequality for the function $G$. Let
 \[
   b_p=\frac{2\,(G'(1)-G(1))}{p-2},\qquad a_p=G(1)-b_p .
 \]
@@ -586,22 +586,47 @@ Then the two sides of the inequality
 \end{equation}
 have the same value and the same derivative at $\lambda=1$.
 
-\begin{corollary}[conditional]\label{cor:tangent}
-Let $p\ge4$, and suppose that \eqref{eq:tangent} is true for this $p$. Then for independent random vectors $X_1,\dots,X_n$ in $H$ with mean zero and finite $p$-th moments
+\begin{proposition}\label{prop:tangent}
+The inequality \eqref{eq:tangent} is true for all $p\ge4$.
+\end{proposition}
+
+For $p\ge5$ this follows from Lemma~\ref{lem:ratio}: we divide \eqref{eq:tangent} by $\lambda$ and put $u=\lambda^{(p-2)/2}$; then it says that the concave function $\Psi$ is nowhere above its tangent at $u=1$. For $4\le p\le5$ the proof is computer-assisted. We give it after the next theorem.
+
+\begin{theorem}\label{thm:vecconst}
+Let $p\ge4$. For independent random vectors $X_1,\dots,X_n$ in $H$ with mean zero and finite $p$-th moments
 \[
   \E|X_1+\dots+X_n|^p\le a_pA+b_pB^{p/2}\le\E|\Pi_1-1|^p\,\max\bigl(A,B^{p/2}\bigr),
 \]
 and $\E|\Pi_1-1|^p$ is the best constant in \eqref{eq:rosenthal} for such vectors.
-\end{corollary}
+\end{theorem}
 
 \begin{proof}
-The first inequality is Theorem~\ref{thm:linear}. The theorem also gives $a_p\ge1$ and $b_p\ge m$. So both numbers are positive, and their sum is $G(1)=\E|\Pi_1-1|^p$. This gives the second inequality. The constant cannot be smaller, by Corollary~\ref{cor:factor}.
+The first inequality follows from Theorem~\ref{thm:linear} and Proposition~\ref{prop:tangent}. The theorem also gives $a_p\ge1$ and $b_p\ge m$. So both numbers are positive, and their sum is $G(1)=\E|\Pi_1-1|^p$. This gives the second inequality. The constant cannot be smaller, by Corollary~\ref{cor:factor}.
 \end{proof}
 
-We have not proved \eqref{eq:tangent} for any $p$ with $4<p<5$. For $p=4$ both sides are equal to $\lambda+3\lambda^2$. For $p\ge5$ the inequality is true: we divide it by $\lambda$ and put $u=\lambda^{(p-2)/2}$; then it says that the concave function $\Psi$ of Lemma~\ref{lem:ratio} is nowhere above its tangent at $u=1$.
-For twelve values of $p$ from $4.0001$ to $4.999$ we tested \eqref{eq:tangent} in floating point at many points $\lambda\le6000$ and found no violation. This computation is not a proof, and it is not part of our programs.
+\begin{proof}[Proof of Proposition~\textup{\ref{prop:tangent}} for $4\le p\le5$]
+We write $G_p$ for $G$, and $X=\Pi_\lambda-\lambda$. Let $L_p(\lambda)=\E|X|^p\ln|X|$ with $0\ln0=0$. This is the derivative of $G_p(\lambda)$ with respect to $p$. Let
+\[
+  D(p,\lambda)=a_p\lambda+b_p\lambda^{p/2}-G_p(\lambda),\qquad E(p,\lambda)=\frac{\partial D}{\partial p}=a_p'\lambda+b_p'\lambda^{p/2}+\tfrac12b_p\lambda^{p/2}\ln\lambda-L_p(\lambda),
+\]
+where $a_p'$ and $b_p'$ are the derivatives of $a_p$ and $b_p$ with respect to $p$. We have $D(4,\lambda)=0$, since $G_4(\lambda)=3\lambda^2+\lambda$, $a_4=1$ and $b_4=3$. So $D(p,\lambda)$ is the integral of $E(q,\lambda)$ over $4\le q\le p$. By the choice of $a_p$ and $b_p$ the functions
+$D(p,\cdot)$ and $\partial D/\partial\lambda$ are $0$ at $\lambda=1$ for all $p$, and so are $E(p,\cdot)$ and $\partial E/\partial\lambda$.
 
-The full bound of Theorem~\ref{thm:vectors} can be proved for some families of directions.
+\emph{The case $\lambda\le32$.} It is enough that $E(p,\lambda)/\lambda>0$ for $0<\lambda\le0.8$ and for $1.5\le\lambda\le32$, and that $\partial^2E/\partial\lambda^2>0$ for $0.8\le\lambda\le1.5$. Both are verified for $4\le p\le5$ by the program \file{tangent.cpp}, with interval arithmetic over boxes of $(p,\lambda)$.
+For a function $h$ we have $\frac d{d\lambda}\E h(X)=\E(Th)(X)$ with $Th(x)=h(x+1)-h(x)-h'(x)$. So for $g(x)=|x|^p\ln|x|$ the second derivative of $L_p$ is the series $e^{-\lambda}\sum_k\frac{\lambda^k}{k!}\,(T^2g)(k-\lambda)$.
+
+\emph{The case $\lambda\ge32$.} We have $\E X^4=3\lambda^2+\lambda$ and $\E X^6=15\lambda^3+25\lambda^2+\lambda$. With $\theta=\frac{p-4}2$ H\"older's inequality gives $G_p(\lambda)\le M_p(\lambda)=(\E X^4)^{1-\theta}(\E X^6)^\theta$. Let $D^*(p,\lambda)=a_p\lambda+b_p\lambda^{p/2}-M_p(\lambda)$. It is at most $D(p,\lambda)$, and $D^*(4,\lambda)=0$. Let
+$K=3\cdot5^\theta$, $c_1=\frac1{3\lambda}$, $c_2=\frac5{3\lambda}+\frac1{15\lambda^2}$ and $c=(1-\theta)c_1+\theta c_2$. Then $M_p(\lambda)\le K(1+c)\lambda^{p/2}$, and
+\[
+  \lambda^{-p/2}\,\frac{\partial D^*}{\partial p}\ge a_p'\lambda^{1-p/2}+b_p'+\tfrac12b_p\ln\lambda-\tfrac12K(1+c)\,(\ln5+\ln\lambda+c_2) .
+\]
+The numbers $c_2$ and $c\ln\lambda$ decrease for $\lambda\ge3$. Let $W_p=b_p'-\frac12K(1+c)(\ln5+c_2)-\frac12K\,c\ln\lambda$ for $\lambda=32$. The program \file{tangent\_large.cpp} shows that $a_p'>0$ and $W_p>0$ for $4\le p\le5$. So $b_p'>\frac12K\ln5$, which is the derivative of $K$ with respect to $p$. Since $b_4=3$ is the value of $K$ for $p=4$,
+we get $b_p\ge K$. Hence the right side above is at least $a_p'\lambda^{1-p/2}+W_p>0$ for $\lambda\ge32$. So $D^*(p,\lambda)\ge0$, and $D(p,\lambda)\ge0$.
+\end{proof}
+
+The two programs round every operation outward, and they assume that the exponential function and the logarithm of the C library have a relative error of at most $4\cdot10^{-16}$. The program \file{tangent\_check.cpp} was written separately. It confirms both cases with other formulas. The script \file{run\_tangent.sh} runs all three in less than two minutes on a computer with eight cores.
+
+The full bound of Theorem~\ref{thm:vectors}, for given $A$ and $B$, can be proved for some families of directions.
 
 \begin{theorem}\label{thm:cut}
 Let $p\ge4$, let $e_1,\dots,e_n$ be unit vectors in $H$, and let $X_i=\xi_ie_i$, where $\xi_1,\dots,\xi_n$ are independent real random variables with mean zero and finite $p$-th moments. Let $A=\sum\E|\xi_i|^p>0$ and $B=\sum\E\xi_i^2$, and let $c$ and $\lambda$ be as in \eqref{eq:cl}. Suppose that the matrix $(\langle e_i,e_j\rangle)_{i,j}$ is a convex combination of matrices $ss^{\mathsf T}$ with $s\in\{-1,1\}^n$. Then
@@ -641,7 +666,7 @@ but $s_1s_2+s_2s_3-s_1s_3\le1$ for all signs $s_1,s_2,s_3$.
 
 \smallskip\noindent\emph{Question 2.} What is the supremum of $\E|Y+S|^p$ for given $A$, $B$ and $Y$ with $\E Y=0$? The formulas that were expected for $3<p<4$ and for $p>4$ are not true for all $Y$, see \cite[Theorem~E]{Iv}, \cite{Mausberg} and \cite[Theorem~4]{Companion} for $3<p<4$, \cite{Mausberg} for $4<p<5$, and Section~\ref{sec:extra} for $p\ge5$.
 
-\smallskip\noindent\emph{Question 3.} Is Theorem~\ref{thm:vectors} true for $4<p<5$? It is true for the families in Theorem~\ref{thm:cut} and Corollary~\ref{cor:lines}, and, by the result of Utev quoted in Section~\ref{sec:vectors}, for symmetric vectors. We do not know the answer for vectors on three lines in a plane. The proof for $p\ge5$ uses Lemma~\ref{lem:ratio}. A numerical computation, which is not part of our programs, indicates that this lemma is false for $p=4.1$. So another argument seems to be needed. For the best constant in \eqref{eq:rosenthal} less is enough: by Corollary~\ref{cor:tangent} it is the same for vectors as for real variables if \eqref{eq:tangent} is true. So we also ask for a proof of \eqref{eq:tangent} for $4<p<5$. For general vectors a comparison with Poisson laws may help. Borisov \cite{Borisov} has such a comparison for the moments of order $2$, $4$ and at least $6$ of vectors with mean zero in a Hilbert space.
+\smallskip\noindent\emph{Question 3.} Is Theorem~\ref{thm:vectors} true for $4<p<5$? It is true for the families in Theorem~\ref{thm:cut} and Corollary~\ref{cor:lines}, and, by the result of Utev quoted in Section~\ref{sec:vectors}, for symmetric vectors. We do not know the answer for vectors on three lines in a plane. The proof for $p\ge5$ uses Lemma~\ref{lem:ratio}. A numerical computation, which is not part of our programs, indicates that this lemma is false for $p=4.1$. So another argument seems to be needed. For the best constant in \eqref{eq:rosenthal} the answer is Theorem~\ref{thm:vecconst}. For general vectors a comparison with Poisson laws may help. Borisov \cite{Borisov} has such a comparison for the moments of order $2$, $4$ and at least $6$ of vectors with mean zero in a Hilbert space.
 
 \smallskip\noindent\emph{The programs.} The programs \file{verify.cpp} and \file{interval.cpp} (C++, no libraries, about five minutes and one minute) are part of the proof for $4<q<5$. They share no code, and each of them alone would be enough. Two Python programs without packages are not part of the proofs. The program \file{counterexample.py} checks Proposition~\ref{prop:extra} with exact fractions. The program \file{second\_check.py} shares no code with the others. It tests Theorem~\ref{thm:main} for random families of
 variables, the examples in Section~\ref{sec:extra}, the steps of Sections~\ref{sec:five} to~\ref{sec:computer} at random points, and the integrals in \eqref{eq:PN} by numerical integration.
