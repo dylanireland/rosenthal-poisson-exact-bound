@@ -63,7 +63,8 @@ paper did not mention that work.
 ## Random vectors
 
 For p >= 5 the same bound is true if the errors are random vectors in a Hilbert space, for example in the plane, and |S| is the length of
-S. This was added in January 2027, with a proof without a computer. For 4 < p < 5 it is open. For p <= 4 see P. Ivanisvili [7]. For
+S. This was added in January 2027, with a proof without a computer. For 4 < p < 5 it is open in general, but the paper proves it for vectors on two lines or
+on orthogonal lines, and it shows that the constant above is right for all vectors up to a factor of 2. For p <= 4 see P. Ivanisvili [7]. For
 symmetric random vectors S. A. Utev found in 1985 that the best constant is the same as for numbers (according to B. Naimark and E.
 Ostrovsky [10]).
 

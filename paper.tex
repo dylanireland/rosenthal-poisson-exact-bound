@@ -114,11 +114,11 @@ fails. The same step is used there when there is no additional summand. In that 
 it needs no computer. The basic idea of \cite{P15}, to change the jumps of an infinitely divisible variable step by step, is also the basis of our proof.
 
 In Section~\ref{sec:vectors}, which was added in January 2027, we show that for $p\ge5$ the bound for $q=p$ is also true for random vectors in a Hilbert space. For symmetric vectors and $p\ge4$ it was known that the best constant in \eqref{eq:rosenthal} is the same as on
-the line; \cite{NO} attributes this to Utev \cite{Utev}. For $2<p\le4$ and vectors with mean zero see Ivanisvili \cite[Corollary~B]{Iv}. For $4<p<5$ the case of vectors stays open.
+the line; \cite{NO} attributes this to Utev \cite{Utev}. For $2<p\le4$ and vectors with mean zero see Ivanisvili \cite[Corollary~B]{Iv}. For $4<p<5$ the case of vectors that are not symmetric stays open in general. At the end of Section~\ref{sec:vectors} we prove the bound for vectors on two lines or on orthogonal lines, and we find the best constant in \eqref{eq:rosenthal} up to a factor $2$.
 
 \smallskip\noindent\emph{What rests on a computation.} The proof for $4<q<5$ is computer-assisted. In Section~\ref{sec:four} we reduce the claim by hand to Proposition~\ref{prop:two}. It says that
 two explicit integrals, which depend on two parameters, are never negative. Section~\ref{sec:computer} proves some cases of this proposition by hand. The other cases are verified by two programs without common code. Both compute
-lower bounds for whole boxes of parameters, and one of them uses interval arithmetic with outward rounding. Nothing else in this paper depends on a computer, in particular not the result for $q\ge5$ and not Proposition~\ref{prop:extra}.
+lower bounds for whole boxes of parameters, and one of them uses interval arithmetic with outward rounding. No other proof in this paper uses a computer, in particular not the result for $q\ge5$ and not Proposition~\ref{prop:extra}. The results for random vectors and $4<p<5$ use Theorem~\ref{thm:main} for $q=p$, so they rest on the same computation.
 
 \section{An additional summand}\label{sec:extra}
 
@@ -528,13 +528,120 @@ $\E|P_dS|^p\le K(A_d,B_d^{p/2})\le K(A,B^{p/2})$, because $K$ is nondecreasing i
 
 With $M=\max(A,B^{p/2})$ we have $K(A,B^{p/2})\le K(M,M)=M\,\Psi(1)=M\,\E|\Pi_1-1|^p$. So for $p\ge5$ and $p=4$ the best constant in \eqref{eq:rosenthal} for random vectors with mean zero in $H$ is the same as in Corollary~\ref{cor:constant}.
 
+\subsection*{The range $4<p<5$}
+
+In this subsection let $p\ge4$, $m=\E|Z|^p$ and $G(\lambda)=\E|\Pi_\lambda-\lambda|^p$ for $\lambda>0$, and let $H\ne\{0\}$. For $p=4$ and $p\ge5$ Theorem~\ref{thm:vectors} says more than the following results. So they are of interest for $4<p<5$. There they use Theorem~\ref{thm:main}, and hence they rest on the computation in Section~\ref{sec:computer}.
+
+For symmetric vectors more is known: according to \cite{OS}, Utev \cite{Utev} found for all $p\ge4$ the supremum of $\E|X_1+\dots+X_n|^p$ for given $A$ and $B$, and it is the same in $H$ as on the line. With Theorem~\ref{thm:main} this gives the bound of Theorem~\ref{thm:vectors} for symmetric vectors and $p\ge4$. What is open for $4<p<5$ is the case of vectors that are not symmetric.
+
+\begin{theorem}\label{thm:linear}
+Let $p\ge4$ and let $a$, $b$ be real numbers. The following statements are equivalent. In \textup{(ii)} and \textup{(iii)} the numbers $A$ and $B$ are as in Theorem~\textup{\ref{thm:vectors}}, and $S=X_1+\dots+X_n$.
+\begin{enumerate}
+\item[(i)] $G(\lambda)\le a\lambda+b\lambda^{p/2}$ for all $\lambda>0$.
+\item[(ii)] $\E|S|^p\le aA+bB^{p/2}$ for all independent real $X_1,\dots,X_n$ with mean zero and finite $p$-th moments.
+\item[(iii)] $\E|S|^p\le aA+bB^{p/2}$ for all independent $X_1,\dots,X_n$ in $H$ with mean zero and finite $p$-th moments.
+\end{enumerate}
+If they are true, then $a\ge1$ and $b\ge m$.
+\end{theorem}
+
+The step from (ii) to (iii) is the proof of Ivanisvili \cite[Corollary~B]{Iv} for $p\le4$. It uses only that the bound is linear in $A$ and $B^{p/2}$.
+
+\begin{proof}
+\emph{\textup{(i)} implies $a\ge1$ and $b\ge m$.} For $\lambda<1$ we have $G(\lambda)\ge\PP(\Pi_\lambda=1)(1-\lambda)^p=\lambda e^{-\lambda}(1-\lambda)^p$. We divide (i) by $\lambda$, and $\lambda\to0$ gives $a\ge1$. For $\lambda\to\infty$ the variable $\lambda^{-1/2}(\Pi_\lambda-\lambda)$ tends to $Z$ in distribution. So by Fatou's lemma the lower limit of $\lambda^{-p/2}G(\lambda)$ is at least $m$. We divide (i) by $\lambda^{p/2}$ and get $b\ge m$.
+
+\emph{\textup{(i)} implies \textup{(ii)}.} If $A=0$, then $S=0$ and $B=0$. Otherwise $B>0$, and with $c$ and $\lambda$ from \eqref{eq:cl} Theorem~\ref{thm:main} gives $\E|S|^p\le c^pG(\lambda)\le a\,c^p\lambda+b\,c^p\lambda^{p/2}=aA+bB^{p/2}$.
+
+\emph{\textup{(ii)} implies \textup{(i)}.} Let $\lambda>0$ and $n>\lambda$, and let $X_i=\xi_i-\lambda/n$, where $\xi_1,\dots,\xi_n$ are independent with $\PP(\xi_i=1)=\lambda/n$ and $\PP(\xi_i=0)=1-\lambda/n$. For $n\to\infty$ the numbers
+\[
+  A=n\Bigl(\frac\lambda n\Bigl(1-\frac\lambda n\Bigr)^p+\Bigl(1-\frac\lambda n\Bigr)\Bigl(\frac\lambda n\Bigr)^p\Bigr)\qquad\text{and}\qquad B=\lambda\Bigl(1-\frac\lambda n\Bigr)
+\]
+tend to $\lambda$, and $S$ tends to $\Pi_\lambda-\lambda$ in distribution. By Fatou's lemma $G(\lambda)\le\liminf\E|S|^p\le a\lambda+b\lambda^{p/2}$.
+
+\emph{\textup{(ii)} implies \textup{(iii)}.} We know already that (ii) implies (i) and hence $b\ge m>0$. First let $H=\RR^d$. Let $g$, $A_g$ and $B_g$ be as in the proof of Theorem~\ref{thm:vectors}. For fixed $g$ we apply (ii) to the real variables $\langle X_i,g\rangle$. This gives $\E(|\langle S,g\rangle|^p\,|\,g)\le aA_g+bB_g^{p/2}$. In the proof of Theorem~\ref{thm:vectors} we have seen that
+$\E|\langle S,g\rangle|^p=m\,\E|S|^p$, $\E A_g=mA$ and $\E B_g^{p/2}\le mB^{p/2}$; this holds for all $p\ge2$. Since $b>0$, we get $m\,\E|S|^p\le m\,(aA+bB^{p/2})$. Now let $H$ be infinite-dimensional, and let $P_d$, $A_d$ and $B_d$ be as in the same proof. Then $\E|P_dS|^p\le aA_d+bB_d^{p/2}$. For $d\to\infty$ the numbers $|P_dx|$ increase to $|x|$ for every $x\in H$.
+By monotone convergence $\E|P_dS|^p$, $A_d$ and $B_d$ tend to $\E|S|^p$, $A$ and $B$.
+
+\emph{\textup{(iii)} implies \textup{(ii)}}, because real variables are vectors on a line in $H$.
+\end{proof}
+
+\begin{corollary}\label{cor:factor}
+Let $p\ge4$. For independent random vectors $X_1,\dots,X_n$ in $H$ with mean zero and finite $p$-th moments
+\[
+  \E|X_1+\dots+X_n|^p\le\E|\Pi_1-1|^p\,\bigl(A+B^{p/2}\bigr) .
+\]
+So the best constant in \eqref{eq:rosenthal} for such vectors is at least $\E|\Pi_1-1|^p$ and at most $2\,\E|\Pi_1-1|^p$.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:constant} and $\max(A,B^{p/2})\le A+B^{p/2}$, statement (ii) of Theorem~\ref{thm:linear} is true for $a=b=\E|\Pi_1-1|^p$. So (iii) is true. The lower bound holds already for vectors on a line.
+\end{proof}
+
+The factor $2$ disappears if one inequality for the function $G$ is true. Let
+\[
+  b_p=\frac{2\,(G'(1)-G(1))}{p-2},\qquad a_p=G(1)-b_p .
+\]
+Then the two sides of the inequality
+\begin{equation}\label{eq:tangent}
+  G(\lambda)\le a_p\,\lambda+b_p\,\lambda^{p/2}\qquad\text{for all }\lambda>0
+\end{equation}
+have the same value and the same derivative at $\lambda=1$.
+
+\begin{corollary}[conditional]\label{cor:tangent}
+Let $p\ge4$, and suppose that \eqref{eq:tangent} is true for this $p$. Then for independent random vectors $X_1,\dots,X_n$ in $H$ with mean zero and finite $p$-th moments
+\[
+  \E|X_1+\dots+X_n|^p\le a_pA+b_pB^{p/2}\le\E|\Pi_1-1|^p\,\max\bigl(A,B^{p/2}\bigr),
+\]
+and $\E|\Pi_1-1|^p$ is the best constant in \eqref{eq:rosenthal} for such vectors.
+\end{corollary}
+
+\begin{proof}
+The first inequality is Theorem~\ref{thm:linear}. The theorem also gives $a_p\ge1$ and $b_p\ge m$. So both numbers are positive, and their sum is $G(1)=\E|\Pi_1-1|^p$. This gives the second inequality. The constant cannot be smaller, by Corollary~\ref{cor:factor}.
+\end{proof}
+
+We have not proved \eqref{eq:tangent} for any $p$ with $4<p<5$. For $p=4$ both sides are equal to $\lambda+3\lambda^2$. For $p\ge5$ the inequality is true: we divide it by $\lambda$ and put $u=\lambda^{(p-2)/2}$; then it says that the concave function $\Psi$ of Lemma~\ref{lem:ratio} is nowhere above its tangent at $u=1$.
+For twelve values of $p$ from $4.0001$ to $4.999$ we tested \eqref{eq:tangent} in floating point at many points $\lambda\le6000$ and found no violation. This computation is not a proof, and it is not part of our programs.
+
+The full bound of Theorem~\ref{thm:vectors} can be proved for some families of directions.
+
+\begin{theorem}\label{thm:cut}
+Let $p\ge4$, let $e_1,\dots,e_n$ be unit vectors in $H$, and let $X_i=\xi_ie_i$, where $\xi_1,\dots,\xi_n$ are independent real random variables with mean zero and finite $p$-th moments. Let $A=\sum\E|\xi_i|^p>0$ and $B=\sum\E\xi_i^2$, and let $c$ and $\lambda$ be as in \eqref{eq:cl}. Suppose that the matrix $(\langle e_i,e_j\rangle)_{i,j}$ is a convex combination of matrices $ss^{\mathsf T}$ with $s\in\{-1,1\}^n$. Then
+\[
+  \E|X_1+\dots+X_n|^p\le c^p\,\E|\Pi_\lambda-\lambda|^p .
+\]
+\end{theorem}
+
+The convex hull of the matrices $ss^{\mathsf T}$ is known as the cut polytope (here with the entries $\pm1$).
+
+\begin{proof}
+Let $\xi=(\xi_1,\dots,\xi_n)^{\mathsf T}$ and $f(M)=\E(\xi^{\mathsf T}M\xi)^{p/2}$ for positive semidefinite matrices $M$. For fixed $\xi$ the number $\xi^{\mathsf T}M\xi\ge0$ is linear in $M$, and $t^{p/2}$ is a convex function of $t\ge0$. So $f$ is convex. Let $(\langle e_i,e_j\rangle)=\sum_kw_k\,s_ks_k^{\mathsf T}$ with $w_k\ge0$ and $\sum_kw_k=1$. Since $|X_1+\dots+X_n|^2=\sum_{i,j}\xi_i\xi_j\langle e_i,e_j\rangle$, we get
+$\E|X_1+\dots+X_n|^p\le\sum_kw_kf(s_ks_k^{\mathsf T})$. For $s=(\sigma_1,\dots,\sigma_n)^{\mathsf T}\in\{-1,1\}^n$ we have $f(ss^{\mathsf T})=\E|\sigma_1\xi_1+\dots+\sigma_n\xi_n|^p$. The variables $\sigma_i\xi_i$ are independent with mean zero, and they have the same $A$ and $B$. So by Theorem~\ref{thm:main} every $f(s_ks_k^{\mathsf T})$ is at most $c^p\,\E|\Pi_\lambda-\lambda|^p$.
+\end{proof}
+
+\begin{corollary}\label{cor:lines}
+Let $p\ge4$. The bound of Theorem~\textup{\ref{thm:vectors}} is true if every $X_i$ lies with probability $1$ on one of two fixed lines through $0$, or on one of finitely many pairwise orthogonal lines through $0$. The line may depend on $i$.
+\end{corollary}
+
+\begin{proof}
+We choose one unit vector on each line, and we let $e_i$ be the one on the line of $X_i$. Then $X_i=\xi_ie_i$ with $\xi_i=\langle X_i,e_i\rangle$.
+
+For two lines let $t$ be the scalar product of the two unit vectors. Let $s_i=1$ if $X_i$ belongs to the first line and $s_i=-1$ otherwise, and let $J$ be the matrix with all entries $1$. Then $(\langle e_i,e_j\rangle)=\frac{1+t}2J+\frac{1-t}2ss^{\mathsf T}$, because both sides have the entry $1$ for two vectors on the same line and the entry $t$ for two vectors on different lines. The weights are not negative.
+
+For orthogonal lines we give each line an independent random sign, $1$ or $-1$ with probability $\frac12$, and we let $s_i$ be the sign of the line of $X_i$. Then $\E s_is_j$ is $1$ for two vectors on the same line and $0$ otherwise. So $(\langle e_i,e_j\rangle)=\E ss^{\mathsf T}$ is a convex combination of matrices $ss^{\mathsf T}$.
+\end{proof}
+
+Theorem~\ref{thm:cut} does not cover three different lines in a plane. There we can choose unit vectors $e_1,e_2,e_3$ on the lines at the angles $0$, $\alpha$ and $\alpha+\beta$ with $\alpha,\beta>0$ and $\alpha+\beta<\pi$. (Replacing some $e_i$ by $-e_i$ does not change whether the condition of the theorem holds.) Then
+\[
+  \langle e_1,e_2\rangle+\langle e_2,e_3\rangle-\langle e_1,e_3\rangle=1+4\sin\frac\alpha2\,\sin\frac\beta2\,\cos\frac{\alpha+\beta}2>1,
+\]
+but $s_1s_2+s_2s_3-s_1s_3\le1$ for all signs $s_1,s_2,s_3$.
+
 \section{Three questions, and the programs}
 
 \noindent\emph{Question 1.} Is there a short proof for $4<q<5$ in the style of Section~\ref{sec:five}? (The proof in \cite{CHHLWY} for $q=p$ uses a table of integers in place of our two programs.) By the arguments of Section~\ref{sec:five} it would be enough to show two inequalities for centered compound Poisson variables $Y$, $Y_1$, $Y_2$ that have only positive jumps: $\E Y|Y|^a\ge0$ for $0<a<1$, and Lemma~\ref{lem:flip} for $4<q<5$. In all our numerical tests they are true.
 
 \smallskip\noindent\emph{Question 2.} What is the supremum of $\E|Y+S|^p$ for given $A$, $B$ and $Y$ with $\E Y=0$? The formulas that were expected for $3<p<4$ and for $p>4$ are not true for all $Y$, see \cite[Theorem~E]{Iv}, \cite{Mausberg} and \cite[Theorem~4]{Companion} for $3<p<4$, \cite{Mausberg} for $4<p<5$, and Section~\ref{sec:extra} for $p\ge5$.
 
-\smallskip\noindent\emph{Question 3.} Is Theorem~\ref{thm:vectors} true for $4<p<5$? The proof in Section~\ref{sec:vectors} uses Lemma~\ref{lem:ratio}. A numerical computation, which is not part of our programs, indicates that this lemma is false for $p=4.1$. So another argument seems to be needed.
+\smallskip\noindent\emph{Question 3.} Is Theorem~\ref{thm:vectors} true for $4<p<5$? It is true for the families in Theorem~\ref{thm:cut} and Corollary~\ref{cor:lines}, and, by the result of Utev quoted in Section~\ref{sec:vectors}, for symmetric vectors. We do not know the answer for vectors on three lines in a plane. The proof for $p\ge5$ uses Lemma~\ref{lem:ratio}. A numerical computation, which is not part of our programs, indicates that this lemma is false for $p=4.1$. So another argument seems to be needed. For the best constant in \eqref{eq:rosenthal} less is enough: by Corollary~\ref{cor:tangent} it is the same for vectors as for real variables if \eqref{eq:tangent} is true. So we also ask for a proof of \eqref{eq:tangent} for $4<p<5$. For general vectors a comparison with Poisson laws may help. Borisov \cite{Borisov} has such a comparison for the moments of order $2$, $4$ and at least $6$ of vectors with mean zero in a Hilbert space.
 
 \smallskip\noindent\emph{The programs.} The programs \file{verify.cpp} and \file{interval.cpp} (C++, no libraries, about five minutes and one minute) are part of the proof for $4<q<5$. They share no code, and each of them alone would be enough. Two Python programs without packages are not part of the proofs. The program \file{counterexample.py} checks Proposition~\ref{prop:extra} with exact fractions. The program \file{second\_check.py} shares no code with the others. It tests Theorem~\ref{thm:main} for random families of
 variables, the examples in Section~\ref{sec:extra}, the steps of Sections~\ref{sec:five} to~\ref{sec:computer} at random points, and the integrals in \eqref{eq:PN} by numerical integration.
@@ -547,6 +654,9 @@ The proofs, the programs and the text were made with generative AI tools under t
 
 \bibitem{BU}
 E. V. Bestsennaya and S. A. Utev, Supremum of an even moment of sums of independent random variables, \href{https://doi.org/10.1007/BF00970172}{\emph{Siberian Math. J.} \textbf{32} (1991)}, 139-141.
+
+\bibitem{Borisov}
+I. S. Borisov, Poissonization inequalities for sums of independent random variables in Banach spaces with applications to empirical processes, \href{https://doi.org/10.3390/math12182803}{\emph{Mathematics} \textbf{12} (2024)}, no. 18, 2803.
 
 \bibitem{IS01}
 R. Ibragimov and Sh. Sharakhmetov, The exact constant in the Rosenthal inequality for random variables with mean zero, \href{https://doi.org/10.1137/S0040585X97978762}{\emph{Theory Probab. Appl.} \textbf{46} (2002)}, 127-132
@@ -569,6 +679,9 @@ S. Mausberg, A symmetric shift in the exact Rosenthal bound, chapter of \emph{Ar
 
 \bibitem{NO}
 B. Naimark and E. Ostrovsky, Exact constants in the Rosenthal moment inequalities for sums of independent centered random variables, preprint, 2004, \href{https://arxiv.org/abs/math/0411614}{arXiv:math/0411614}.
+
+\bibitem{OS}
+E. Ostrovsky and L. Sirota, Schl\"omilch and Bell series for Bessel's functions, with probabilistic applications, preprint, 2008, \href{https://arxiv.org/abs/0804.0089}{arXiv:0804.0089}.
 
 \bibitem{P15}
 I. Pinelis, Exact Rosenthal-type bounds, \href{https://doi.org/10.1214/14-AOP942}{\emph{Ann. Probab.} \textbf{43} (2015)}, 2511-2544,
