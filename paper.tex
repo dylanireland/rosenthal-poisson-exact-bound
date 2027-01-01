@@ -40,7 +40,7 @@ inequality $E|S|^p\le C\max(A,B^{p/2})$ is $e^{-1}\sum_k|k-1|^p/k!$, as Ibragimo
 the question for all $p>2$. The range $4<p<5$ was left open by Pinelis in 2015. Ivanisvili settled it in October 2026 if $\lambda$ is very small or very large. We treat all $\lambda$.
 One day after the first version of this paper, Chen, Hu, Hu, Li, Wang and Yang posted a different proof for $4<p<5$. For $p\ge5$ Pinelis stated the formula in a more general form, with an additional independent
 summand. We show by an example that the general form is not true, and that one step of its proof fails. The formula without the additional summand is true, and we give a new short proof
-for $p\ge5$. The proof for $4<p<5$ is computer-assisted: it reduces the claim to two inequalities for explicit integrals with two parameters, and these are verified by two
+for $p\ge5$, where the bound also holds for random vectors in a Hilbert space. The proof for $4<p<5$ is computer-assisted: it reduces the claim to two inequalities for explicit integrals with two parameters, and these are verified by two
 programs without common code, one of them with interval arithmetic and outward rounding.
 \end{abstract}
 
@@ -104,11 +104,17 @@ remain open.}
 The first case was settled by Ivanisvili \cite{Iv} in October 2026; see also \cite{Companion}, which was found later. In the second case Ivanisvili proved the formula for $q=p$ if $\lambda$ is smaller than a very small number or larger than
 a very large number, both depending on $p$, and left the values between them open; these include $\lambda=1$, which gives the best constant. Theorem~\ref{thm:main} holds for all $\lambda$, so Corollary~\ref{cor:constant} completes the proof of the
 conjecture. The first version of this paper was public on December 25, 2026. On December 26 Chen, Hu, Hu, Li, Wang and Yang \cite{CHHLWY} posted a proof for $4<p<5$ and $q=p$, also for all $\lambda$. It does not mention this paper, and it uses
-different methods: Hermite interpolation, a contour integral and a logarithmic moment. It also shows that the extremal jump measure is unique up to reflection. We did not check that proof in detail. Neither of the two papers treats an additional summand for $p>4$.
+different methods: Hermite interpolation, a contour integral and a logarithmic moment. It also shows that the extremal jump measure is unique up to reflection. We did not check that proof in detail.
 
-In Section~\ref{sec:extra} we show that the more general form in \cite{P15} is not true. The example is a variable with four values, for $p=5$. We also show which step of the proof in \cite{P15}
+Neither of these two papers treats an additional summand for $p>4$, but a manuscript of Mausberg \cite{Mausberg} of December 15, 2026 does. For $4<p<5$ and $q=p$, a range for which Pinelis had only suggested the more general form, it shows that this form
+fails for all $A,B>0$: the example is a symmetric summand with the two values $\pm cR$, where $R$ is large. For $p\ge5$ it quotes \cite[Theorem~1.3]{P15} as proved. The first versions of this paper did not mention this work.
+
+In Section~\ref{sec:extra} we show that the more general form, which is stated in \cite{P15} for $p\ge q\ge5$, is not true there either. The example is a variable with four values, for $p=5$. We also show which step of the proof in \cite{P15}
 fails. The same step is used there when there is no additional summand. In that case the formula is true, and Section~\ref{sec:five} has a new proof for all $p\ge q\ge5$. It is short, and
 it needs no computer. The basic idea of \cite{P15}, to change the jumps of an infinitely divisible variable step by step, is also the basis of our proof.
+
+In Section~\ref{sec:vectors}, which was added in January 2027, we show that for $p\ge5$ the bound for $q=p$ is also true for random vectors in a Hilbert space. For symmetric vectors and $p\ge4$ it was known that the best constant in \eqref{eq:rosenthal} is the same as on
+the line; \cite{NO} attributes this to Utev \cite{Utev}. For $2<p\le4$ and vectors with mean zero see Ivanisvili \cite[Corollary~B]{Iv}. For $4<p<5$ the case of vectors stays open.
 
 \smallskip\noindent\emph{What rests on a computation.} The proof for $4<q<5$ is computer-assisted. In Section~\ref{sec:four} we reduce the claim by hand to Proposition~\ref{prop:two}. It says that
 two explicit integrals, which depend on two parameters, are never negative. Section~\ref{sec:computer} proves some cases of this proposition by hand. The other cases are verified by two programs without common code. Both compute
@@ -143,7 +149,7 @@ and $J(c)=8296.3..$, $J(-c)=8262.8..$. Both are smaller than $8307.3$.
 
 The program \file{counterexample.py} shows with exact fractions that $\theta=10^{-5}$ is small enough. There $\E|Y+X_1|^5=1689812.480..$, and both other numbers are less than $1689812.361$. All quantities depend continuously on $p$ and $q$, so the same $Y$ and $X_1$ are also an example for $p$ and $q$ a little larger than $5$. In the same way one can
 check other exponents. For $p=q=7$ let $Y=-10$, $1$, $35$, $0$ with the probabilities $0.0875$, $0.84$, $0.001$, $0.0715$ and $X_1=15$, $-17$, $0$ with the probabilities $17\theta$, $15\theta$, $1-32\theta$. For $p=q=4.5$ let $Y=-10$, $1$, $60$, $0$ with the probabilities
-$0.1$, $0.82$, $0.003$, $0.077$ and $X_1=13$, $-9$, $0$ with the probabilities $9\theta$, $13\theta$, $1-22\theta$.
+$0.1$, $0.82$, $0.003$, $0.077$ and $X_1=13$, $-9$, $0$ with the probabilities $9\theta$, $13\theta$, $1-22\theta$. For $4<p=q<5$ Mausberg \cite{Mausberg} had already shown that the formula fails for all $A,B>0$, and with a simpler, symmetric $Y$.
 
 \smallskip\noindent\emph{Why this happens.} The number $J(x)$ measures how much a rare error of size $x$ adds to the fifth moment, if its variance is given. At $x=12$ a negative error adds more: $J(-12)>J(12)=6658.9..$. At $x=16$ a positive error adds more: $J(16)>J(-16)=9378.0..$. Near the size where both add the same,
 a mixture of smaller negative errors and larger positive errors wins.
@@ -438,11 +444,97 @@ $\rho$ for (N) & $0.175$ & $0.129$\\
 Table~\ref{tab:boxes} shows the result. Every partial sum for $\tau\ge\pi$ is at least $\rho$ times the sum of its positive terms, and the partial sums for $\tau<\pi$ are not negative. So both inequalities are proved with a margin of several percent. By numerical integration at many points, the integral in (P) for $\tau\ge\min(T,\pi)$ is never smaller than $0.30$ times the one for
 $\tau=\min(T,\pi)$.\qed
 
-\section{Two questions, and the programs}
+\section{Random vectors}\label{sec:vectors}
+
+Let $H$ be a real separable Hilbert space with norm $|\cdot|$.
+
+\begin{theorem}\label{thm:vectors}
+Let $p\ge5$ or $p=4$, and let $X_1,\dots,X_n$ be independent random vectors in $H$ with mean zero and $\E|X_i|^p<\infty$. Let $A=\sum\E|X_i|^p>0$ and $B=\sum\E|X_i|^2$, and let $c$ and $\lambda$ be as in \eqref{eq:cl}. Then
+\[
+  \E|X_1+\dots+X_n|^p\le c^p\,\E|\Pi_\lambda-\lambda|^p .
+\]
+\end{theorem}
+
+Real variables are vectors on a line in $H$. So by Theorem~\ref{thm:main} the right side is the supremum of the left side for given $A$ and $B$. For $p=4$ the theorem also follows by direct expansion. As in Ivanisvili's proof for $p\le4$ \cite[Corollary~B]{Iv}, we project the vectors to a random line and use the result for real
+variables. This gives a bound with random numbers in place of $A$ and $B$. For $p>4$ we then need that the bound is a concave function of suitable parameters. This is the content of the following lemma.
+
+\begin{lemma}\label{lem:ratio}
+Let $p\ge5$, let $\psi(\lambda)=\lambda^{-1}\,\E|\Pi_\lambda-\lambda|^p$ for $\lambda>0$, and let $\psi(0)=1$. Then $\Psi(u)=\psi(u^{2/(p-2)})$ is a concave and nondecreasing function of $u\ge0$.
+\end{lemma}
+
+\begin{proof}
+For $\lambda\to0$ we have $\psi(\lambda)\to1$, so $\Psi$ is continuous. Let $Y=\Pi_\lambda-\lambda$, $\phi(y)=|y|^p$ and $M(a)=\E|Y+a|^{p-4}$. For functions $f$ that grow at most like a power we have
+\begin{equation}\label{eq:stein}
+  \frac d{d\lambda}\,\E f(Y)=\E\bigl(f(Y+1)-f(Y)-f'(Y)\bigr),\qquad\E Yf(Y)=\lambda\,\E\bigl(f(Y+1)-f(Y)\bigr),
+\end{equation}
+where $f$ is continuously differentiable in the first formula. Let
+\[
+  N(\lambda)=\frac1\lambda\Bigl(\frac p2\,\E\phi(Y)-\lambda\,\frac d{d\lambda}\,\E\phi(Y)\Bigr) .
+\]
+
+\emph{A formula for $N'$.} Since $p\,\phi(y)=y\,\phi'(y)$, the second formula in \eqref{eq:stein} gives $p\,\E\phi(Y)=\lambda\,\E\bigl(\phi'(Y+1)-\phi'(Y)\bigr)$. With the first one we get $N(\lambda)=\E\tau(Y)$, where
+\[
+  \tau(y)=\frac{\phi'(y)+\phi'(y+1)}2-\bigl(\phi(y+1)-\phi(y)\bigr)=\frac12\int_0^1s(1-s)\,\phi'''(y+s)\,ds
+\]
+is the error of the trapezoidal rule for $\phi'$. Let $C=p(p-1)(p-2)(p-3)$. Then $\tau'(y)=\frac C2\int_0^1s(1-s)\,|y+s|^{p-4}ds$. The first formula in \eqref{eq:stein} gives $N'(\lambda)=\E\bigl(\int_0^1\tau'(Y+t)\,dt-\tau'(Y)\bigr)=\frac C2\,I(M)$, where
+\[
+  I(M)=\int_0^1s(1-s)\Bigl(\int_0^1M(s+t)\,dt-M(s)\Bigr)ds .
+\]
+
+\emph{We show that $I(M)\ge0$.} Since $p-4\ge1$, the function $M$ is convex. Moreover $M(1)\ge M(0)$, because $\lambda(M(1)-M(0))=\E Y|Y|^{p-4}\ge0$ by \eqref{eq:stein} and Lemma~\ref{lem:shift}. We write $a^+=\max(a,0)$. By convexity there are a number $b$ and a measure $\mu\ge0$ on $(0,2)$ with
+\[
+  M(a)=M(0)+b\,a+\int(a-z)^+\mu(dz)\qquad(0\le a\le2).
+\]
+The expression $I(M)$ is linear in $M$, it is $0$ for constants, and it is $\frac12\int_0^1s(1-s)\,ds=\frac1{12}$ for the function $M(a)=a$. Let $\iota(z)$ be its value for the function $a\mapsto(a-z)^+$. So $I(M)=\frac b{12}+\int\iota(z)\,\mu(dz)$. From $M(1)\ge M(0)$ we get $b\ge-\int(1-z)^+\mu(dz)$. Hence it is enough to
+show that $\iota(z)\ge\frac1{12}(1-z)^+$ for $0<z<2$. For $z\ge1$ this is true, because $(a-z)^+$ is nondecreasing in $a$. Let $0<z<1$. The integral $\int_0^1\bigl((s+t-z)^+-(s-z)^+\bigr)dt$ is $\frac12$ for $s\ge z$ and $\frac12(1-z+s)^2$ for $s<z$. So
+\begin{align*}
+  2\,\iota(z)-\frac{1-z}6&=\frac z6-\int_0^zs(1-s)\bigl(1-(1-z+s)^2\bigr)ds=\frac z6-\frac{z^3}3+\frac{z^4}4-\frac{z^5}{30}\\
+  &=\frac z{60}\,\bigl(10-20z^2+15z^3-2z^4\bigr) .
+\end{align*}
+The derivative of the polynomial in the last bracket is $-z(40-45z+8z^2)$. For $0<z\le1$ it is negative, because $40-45z+8z^2$ is decreasing there and equal to $3$ for $z=1$. So the bracket is at least its value for $z=1$, which is $3$.
+
+\emph{Conclusion.} We have shown that $N'\ge0$. Let $\beta=\frac{p-2}2$. Since $\E\phi(Y)=\lambda\psi$, we have $N=\beta\psi-\lambda\psi'$. For $u=\lambda^\beta$ we get
+$\Psi'(u)=\frac1\beta\lambda^{1-\beta}\,\psi'(\lambda)=\frac1\beta\lambda^{-\beta}(\beta\psi-N)$, and
+\[
+  \frac d{d\lambda}\Bigl(\lambda^{-\beta}(\beta\psi-N)\Bigr)=\lambda^{-\beta-1}\bigl(\beta\lambda\psi'-\lambda N'-\beta(\beta\psi-N)\bigr)=-\lambda^{-\beta}N'\le0 .
+\]
+So $\Psi'$ is nonincreasing and $\Psi$ is concave. A positive concave function on $[0,\infty)$ is nondecreasing.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:vectors}}]
+For $p=4$ we have $\E|\Pi_\lambda-\lambda|^4=3\lambda^2+\lambda$, and we put $\Psi(u)=1+3u$. So for $p=4$ and for $p\ge5$ the function $\Psi$ is positive, concave and nondecreasing. For $a>0$ and $w\ge0$ let $K(a,w)=a\,\Psi(w/a)$. By \eqref{eq:cl} we have $\lambda^{(p-2)/2}=B^{p/2}/A$ and
+\[
+  c^p\,\E|\Pi_\lambda-\lambda|^p=c^p\lambda\,\psi(\lambda)=K(A,B^{p/2}) .
+\]
+The function $K$ is concave, because $\Psi$ is, and $K(ra,rw)=r\,K(a,w)$ for $r>0$. It is nondecreasing in $w$. It is also nondecreasing in $a$, because for fixed $w$ it is a positive concave function of $a\in(0,\infty)$.
+
+\emph{First let $H=\RR^d$.} Let $g$ be a standard normal vector in $\RR^d$ that is independent of the $X_i$, let $m=\E|Z|^p$, and let $S=X_1+\dots+X_n$. For every $x\in\RR^d$ we have $\E|\langle x,g\rangle|^p=m|x|^p$. Hence $m\,\E|S|^p=\E|\langle S,g\rangle|^p$. For fixed $g$ the real variables $\langle X_i,g\rangle$ are independent
+with mean zero. Let
+\[
+  A_g=\sum_i\E\bigl(|\langle X_i,g\rangle|^p\,\big|\,g\bigr),\qquad B_g=\sum_i\E\bigl(\langle X_i,g\rangle^2\,\big|\,g\bigr)=\langle\Sigma g,g\rangle ,
+\]
+where $\Sigma$ is the sum of the covariance matrices of the $X_i$. It has the trace $B>0$. So with probability $1$ we have $B_g>0$, and then also $A_g>0$. By Theorem~\ref{thm:main} for $q=p$
+\[
+  \E\bigl(|\langle S,g\rangle|^p\,\big|\,g\bigr)\le K(A_g,B_g^{p/2}) .
+\]
+We have $\E A_g=mA$. In a basis of eigenvectors of $\Sigma$ we have $B_g=\sum_j\sigma_jg_j^2$ with $\sigma_j\ge0$ and $\sum_j\sigma_j=B$, so Minkowski's inequality in $L_{p/2}$ gives $\E B_g^{p/2}\le\bigl(\sum_j\sigma_j(\E|g_j|^p)^{2/p}\bigr)^{p/2}=m\,B^{p/2}$. By Jensen's inequality for the concave function $K$ and by its monotonicity in $w$
+\[
+  m\,\E|S|^p\le\E K(A_g,B_g^{p/2})\le K\bigl(\E A_g,\E B_g^{p/2}\bigr)\le K(mA,mB^{p/2})=m\,K(A,B^{p/2}) .
+\]
+
+\emph{Now let $H$ be infinite-dimensional.} Let $P_d$ be the orthogonal projection to the span of the first $d$ vectors of an orthonormal basis. The vectors $P_dX_i$ are independent with mean zero, and their numbers $A_d$ and $B_d$ are at most $A$ and $B$. If $A_d=0$, then $P_dS=0$. Otherwise
+$\E|P_dS|^p\le K(A_d,B_d^{p/2})\le K(A,B^{p/2})$, because $K$ is nondecreasing in both variables. For $d\to\infty$ the numbers $|P_dS|$ increase to $|S|$, and the claim follows by monotone convergence.
+\end{proof}
+
+With $M=\max(A,B^{p/2})$ we have $K(A,B^{p/2})\le K(M,M)=M\,\Psi(1)=M\,\E|\Pi_1-1|^p$. So for $p\ge5$ and $p=4$ the best constant in \eqref{eq:rosenthal} for random vectors with mean zero in $H$ is the same as in Corollary~\ref{cor:constant}.
+
+\section{Three questions, and the programs}
 
 \noindent\emph{Question 1.} Is there a short proof for $4<q<5$ in the style of Section~\ref{sec:five}? (The proof in \cite{CHHLWY} for $q=p$ uses a table of integers in place of our two programs.) By the arguments of Section~\ref{sec:five} it would be enough to show two inequalities for centered compound Poisson variables $Y$, $Y_1$, $Y_2$ that have only positive jumps: $\E Y|Y|^a\ge0$ for $0<a<1$, and Lemma~\ref{lem:flip} for $4<q<5$. In all our numerical tests they are true.
 
-\smallskip\noindent\emph{Question 2.} What is the supremum of $\E|Y+S|^p$ for given $A$, $B$ and $Y$ with $\E Y=0$? The formulas that were expected for $3<p<4$ and for $p>4$ are not true for all $Y$, see \cite[Theorem~4]{Companion} and Section~\ref{sec:extra}.
+\smallskip\noindent\emph{Question 2.} What is the supremum of $\E|Y+S|^p$ for given $A$, $B$ and $Y$ with $\E Y=0$? The formulas that were expected for $3<p<4$ and for $p>4$ are not true for all $Y$, see \cite[Theorem~E]{Iv}, \cite{Mausberg} and \cite[Theorem~4]{Companion} for $3<p<4$, \cite{Mausberg} for $4<p<5$, and Section~\ref{sec:extra} for $p\ge5$.
+
+\smallskip\noindent\emph{Question 3.} Is Theorem~\ref{thm:vectors} true for $4<p<5$? The proof in Section~\ref{sec:vectors} uses Lemma~\ref{lem:ratio}. A numerical computation, which is not part of our programs, indicates that this lemma is false for $p=4.1$. So another argument seems to be needed.
 
 \smallskip\noindent\emph{The programs.} The programs \file{verify.cpp} and \file{interval.cpp} (C++, no libraries, about five minutes and one minute) are part of the proof for $4<q<5$. They share no code, and each of them alone would be enough. Two Python programs without packages are not part of the proofs. The program \file{counterexample.py} checks Proposition~\ref{prop:extra} with exact fractions. The program \file{second\_check.py} shares no code with the others. It tests Theorem~\ref{thm:main} for random families of
 variables, the examples in Section~\ref{sec:extra}, the steps of Sections~\ref{sec:five} to~\ref{sec:computer} at random points, and the integrals in \eqref{eq:PN} by numerical integration.
@@ -470,6 +562,10 @@ D. Ireland, The exact Rosenthal-type bound for mean-zero random variables and $3
 \bibitem{Iv}
 P. Ivanisvili, The exact Rosenthal bound for independent zero-mean summands when $3\le p\le4$, and in the two extreme regimes when $4<p<5$, manuscript, October 27, 2026,
 \href{https://paatai.github.io/ai-proofs/rosenthal-3-4/rosenthal-exact-bound.pdf}{paatai.github.io/ai-proofs}.
+
+\bibitem{Mausberg}
+S. Mausberg, A symmetric shift in the exact Rosenthal bound, chapter of \emph{Arithmetic reconstruction}, manuscript, December 15, 2026,
+\href{https://github.com/SamMausberg/arithmetic-reconstruction/blob/v2026.12.15/manuscript/chapters/moments23.tex}{github.com/SamMausberg/arithmetic-reconstruction}.
 
 \bibitem{NO}
 B. Naimark and E. Ostrovsky, Exact constants in the Rosenthal moment inequalities for sums of independent centered random variables, preprint, 2004, \href{https://arxiv.org/abs/math/0411614}{arXiv:math/0411614}.

@@ -56,6 +56,17 @@ Then the average of |Y + X_1|^5 is 1689812.480, and the formula gives a number b
 the proof fails. The same step is used there without Y. In that case the formula is true, and the paper has a new proof for p >= 5,
 about one page long and without a computer.
 
+For 4 < p < 5 Pinelis had only suggested the stronger form. Samuel Mausberg showed before this paper, in a manuscript of December 15,
+2026 [9], that it fails there for all A and B, with an error Y that has only two values and is symmetric. The first versions of this
+paper did not mention that work.
+
+## Random vectors
+
+For p >= 5 the same bound is true if the errors are random vectors in a Hilbert space, for example in the plane, and |S| is the length of
+S. This was added in January 2027, with a proof without a computer. For 4 < p < 5 it is open. For p <= 4 see P. Ivanisvili [7]. For
+symmetric random vectors S. A. Utev found in 1985 that the best constant is the same as for numbers (according to B. Naimark and E.
+Ostrovsky [10]).
+
 ## What rests on a computation
 
 The proof for 4 < p < 5 is computer-assisted. The paper reduces the claim by hand to two inequalities for integrals that depend on two
@@ -97,6 +108,11 @@ How the work was made is stated in the Acknowledgments of the paper.
    4 < p < 5](https://paatai.github.io/ai-proofs/rosenthal-3-4/rosenthal-exact-bound.pdf), manuscript, October 27, 2026.
 8. X. Chen, H. Hu, Y. Hu, J. Li, W. Wang and L. Yang, [The completion of the exact Rosenthal bound and the transition at the fourth
    moment](https://arxiv.org/abs/2612.42521), arXiv:2612.42521, December 26, 2026.
+9. S. Mausberg, [A symmetric shift in the exact Rosenthal
+   bound](https://github.com/SamMausberg/arithmetic-reconstruction/blob/v2026.12.15/manuscript/chapters/moments23.tex), chapter of
+   "Arithmetic reconstruction", manuscript, December 15, 2026.
+10. B. Naimark and E. Ostrovsky, [Exact constants in the Rosenthal moment inequalities for sums of independent centered random
+    variables](https://arxiv.org/abs/math/0411614), preprint, 2004.
 
 ## License and citation
 
